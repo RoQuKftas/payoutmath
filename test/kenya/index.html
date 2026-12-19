@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The $20 test in Kenya: smallest order worth accepting</title>
+<meta name="description" content="Route by route, the smallest order that still clears the flat withdrawal fee in Kenya, with KES thresholds. Checked 2026-12-01.">
+<link rel="canonical" href="https://payoutmath.netlify.app/test/kenya/">
+<meta name="google-site-verification" content="D6wiMIGwfLDRCbOHUpApBOk6BflCLjZa_2w77JU86vc">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="The $20 test in Kenya: smallest order worth accepting">
+<meta property="og:description" content="Route by route, the smallest order that still clears the flat withdrawal fee in Kenya, with KES thresholds. Checked 2026-12-01.">
+<meta property="og:url" content="https://payoutmath.netlify.app/test/kenya/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PayoutMath", "item": "https://payoutmath.netlify.app/"}, {"@type": "ListItem", "position": 2, "name": "The $20 test in Kenya", "item": "https://payoutmath.netlify.app/test/kenya/"}]}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="PayoutMath home">
+      <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#1256d3"/><path d="M7 16.5 16.5 7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="7.4" cy="7.4" r="2.1" fill="#fff"/><circle cx="16.6" cy="16.6" r="2.1" fill="#fff"/></svg>
+      <span>Payout<b>Math</b></span>
+    </a>
+    <nav class="site-nav" aria-label="Main"><a href="../../index.html"><span class="nav-long">Calculator</span><span class="nav-short">Calculator</span></a><a href="../../fees/index.html"><span class="nav-long">Platform fees</span><span class="nav-short">Fees</span></a><a href="../../test/index.html"><span class="nav-long">The $20 test</span><span class="nav-short">$20 test</span></a><a href="../../scenarios/index.html"><span class="nav-long">Scenarios</span><span class="nav-short">Scenarios</span></a><a href="../../methods/index.html"><span class="nav-long">Methods</span><span class="nav-short">Methods</span></a></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="wrap page-head">
+  <p class="eyebrow"><a href="../index.html">The $20 test</a> / Kenya</p>
+  <h1>The $20 test: the smallest order worth accepting in Kenya</h1>
+  <p class="lede">A <strong>$25.00</strong> Fiverr order withdrawn to a Payoneer account in KES keeps about
+  <strong>$16.66</strong> &mdash;
+  66.6% of what the client paid &mdash; because the $3 withdrawal
+  fee alone is 12.0% of the order. The same order withdrawn to PayPal keeps
+  <strong>$19.40</strong>. To pass the test on the $3 route you need a
+  <strong>$75.00</strong> order, about <strong>KSh 9,764</strong>.</p>
+  <p class="sub"><span class="checked">checked 2026-12-01</span> &middot; 1 USD = 130.18 KES (exchangerate-api.com USD reference rates, 2026-12-01)</p>
+</section>
+
+<section class="wrap">
+  <h2>The short answer</h2>
+  <div class="table-wrap"><table class="test"><thead><tr><th scope="col">Route</th><th scope="col">Flat fee</th><th scope="col">Payout that passes</th><th scope="col">Order needed (USD)</th><th scope="col">Order needed (KES, illustrative)</th><th scope="col">Conversion used</th></tr></thead><tbody><tr><td class="">Fiverr - PayPal ($0)</td><td class="">$0.00</td><td class="">always passes</td><td class="">any size</td><td class="">-</td><td class="">3.0% assumed</td></tr><tr><td class="">Fiverr - Payoneer bank transfer ($1, USD wire)</td><td class="">$1.00</td><td class="">$20.00</td><td class="">$25.00</td><td class=""><span class="fx-conv" data-usd="25.00" data-cur="KES" data-dec="0" data-symbol="KSh ">KSh 3,254</span></td><td class="">0.0% assumed</td></tr><tr><td class="">Fiverr - Payoneer bank transfer ($3, local currency)</td><td class="">$3.00</td><td class="">$60.00</td><td class="">$75.00</td><td class=""><span class="fx-conv" data-usd="75.00" data-cur="KES" data-dec="0" data-symbol="KSh ">KSh 9,764</span></td><td class="">2.0% assumed</td></tr><tr><td class="">Upwork - local bank ($0.99)</td><td class="">$0.99</td><td class="">$19.80</td><td class="">$22.00</td><td class=""><span class="fx-conv" data-usd="22.00" data-cur="KES" data-dec="0" data-symbol="KSh ">KSh 2,864</span></td><td class="">2.0% assumed</td></tr><tr><td class="">Upwork - Direct to Wallet (fee unpublished)</td><td class=""><span class="unknown">not published</span> <span class="assume">($1.00 used)</span></td><td class="">$20.00</td><td class="">$22.22</td><td class=""><span class="fx-conv" data-usd="22.22" data-cur="KES" data-dec="0" data-symbol="KSh ">KSh 2,893</span></td><td class="">2.0% assumed</td></tr></tbody></table></div><p class="table-note">Order = payout / (1 - commission): 20% for Fiverr, 10% for Upwork. Local column at 130.18 KES/USD.</p>
+  <div class="fx-box">
+    <label for="fx-rate">Your own rate: 1 USD =</label>
+    <input id="fx-rate" type="number" step="0.01" value="130.18">
+    <span>KES</span>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>How this is calculated</h2>
+  <pre class="formula">threshold payout = flat fee / 0.05
+threshold order  = threshold payout / (1 - commission)
+net on an order  = (order x (1 - commission) - flat fee) x (1 - conversion)</pre>
+  <p>Worked for Kenya, the $3 Payoneer route: $3 / 0.05 = <strong>$60.00</strong> payout;
+  $60 / 0.80 = <strong>$75.00</strong> order. At $70.00 the payout is $56 and the $3 fee is 5.4% &mdash; fails.
+  At $75.00 the payout is $60.00 and the fee is exactly 5%.</p>
+  <p>Sources: <a href="https://help.fiverr.com/hc/en-us/articles/360010530058-Withdrawing-your-earnings-managing-payout-methods" target="_blank" rel="noopener">Fiverr Help - Withdrawing your earnings &amp; managing payout methods</a>, <a href="https://help.fiverr.com/hc/en-us/articles/14257019400465-Setting-up-Payoneer-as-a-payout-method" target="_blank" rel="noopener">Fiverr Help - Setting up Payoneer as a payout method</a>, <a href="https://support.upwork.com/hc/en-us/articles/211060578-What-are-the-fees-limits-and-timing-of-Direct-to-Local-Bank-payments" target="_blank" rel="noopener">Upwork Help - Direct to Local Bank: fees, limits, timing</a>, <a href="https://support.upwork.com/hc/en-us/articles/115001615787-What-are-the-fees-and-timing-of-Direct-to-Wallet-payments" target="_blank" rel="noopener">Upwork Help - Fees and timing of Direct to Wallet payments</a>. Checked 2026-12-01.</p>
+</section>
+
+<section class="wrap">
+  <h2>Where the official pages disagree, and why it matters here</h2>
+  <div class="table-wrap"><table class="disagreements"><thead><tr><th scope="col">Item</th><th scope="col">One page says</th><th scope="col">Another page says</th><th scope="col">What it means</th><th scope="col">Checked</th></tr></thead><tbody><tr><td class=""><strong>Fiverr bank transfer via Payoneer</strong></td><td class=""><span class="doc">Fiverr Help, 'Withdrawing your earnings':</span> Bank Transfer (via Payoneer): $1, minimum $20 - with no separate price for local currency vs USD <span class="cite"><a href="https://help.fiverr.com/hc/en-us/articles/360010530058-Withdrawing-your-earnings-managing-payout-methods" target="_blank" rel="noopener">Fiverr Help - Withdrawing your earnings &amp; managing payout methods</a></span></td><td class=""><span class="doc">Fiverr Help, 'Setting up Payoneer as a payout method':</span> Bank Transfer via Payoneer, local currency: $3; the same method as a USD wire: $1 <span class="cite"><a href="https://help.fiverr.com/hc/en-us/articles/14257019400465-Setting-up-Payoneer-as-a-payout-method" target="_blank" rel="noopener">Fiverr Help - Setting up Payoneer as a payout method</a></span></td><td class="">The $1 you budget for a bank transfer becomes $3 if you withdraw in your own currency - which is what most sellers outside the US do. On a $25 payout that is 12% of the order, not 4%.<br><span class="our-take">Our take: Our tables show both rows. The $20-test thresholds are calculated on the $3 figure, because that is the one a local-currency withdrawal actually pays.</span></td><td class=""><span class="checked">checked 2026-12-01</span></td></tr><tr><td class=""><strong>Fiverr's small-order fee for clients</strong></td><td class=""><span class="doc">Fiverr Help, 'Paying for orders, extras, or custom offers':</span> 5.5% service fee plus a $3.50 fee on orders under $200 <span class="cite"><a href="https://help.fiverr.com/hc/en-us/articles/360050216133-Paying-for-orders-extras-or-custom-offers" target="_blank" rel="noopener">Fiverr Help - Paying for orders, extras, or custom offers</a></span></td><td class=""><span class="doc">Fiverr Help, 'How Fiverr works for clients':</span> 5.5% service fee plus an additional $3.00 on orders under $100 <span class="cite"><a href="https://help.fiverr.com/hc/en-us/articles/360010558038-How-Fiverr-works-for-clients" target="_blank" rel="noopener">Fiverr Help - How Fiverr works for clients</a></span><br><span class="doc">Payment Terms:</span> 5.5% plus a US$3.50 small-order fee on purchases under US$200 (as of September 2025) <span class="cite"><a href="https://www.fiverr.com/legal-portal/legal-terms/payment-terms-of-service" target="_blank" rel="noopener">Fiverr - Payment Terms of Service</a></span></td><td class="">Under $100 you cannot tell whether the client is charged $3.00 or $3.50, and the two thresholds are different. It does not touch your 80%, but it changes what the client is quoted - which decides whether a $95 order closes.<br><span class="our-take">Our take: Both numbers are live today. We show both and note the checkout screen as the tie-breaker.</span></td><td class=""><span class="checked">checked 2026-12-01</span></td></tr></tbody></table></div><p class="table-note">All rows read on 2026-12-01.</p>
+  <p>This is why the table above uses $3 for a local-currency bank transfer and $1 for a USD wire: those are the two
+  numbers Fiverr's own pages give for the same method.</p>
+</section>
+
+<section class="wrap">
+  <h2>What this page does not do</h2>
+  <ul class="limits"><li>It does not tell you how much tax you owe in Kenya. Kenya's treatment of platform and freelance income changed through 2026, and whether a 5% withholding applies depends on the platform and the income type.</li><li>It does not publish a fixed exchange rate, and no site should: the rate on your withdrawal day decides the number.</li><li>It does not model the receiving bank's incoming fee, or any wallet fee your provider adds on top.</li></ul>
+</section>
+
+<section class="wrap">
+  <aside class="related"><h2>Related pages</h2><ul><li><a href="../index.html">Every country threshold</a></li><li><a href="../../fees/fiverr/kenya/index.html">Fiverr routes in Kenya</a></li><li><a href="../../fees/upwork/kenya/index.html">Upwork routes in Kenya</a></li><li><a href="../../scenarios/index.html">Fee scenarios at 0/5/10/15%</a></li></ul></aside>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="foot-brand">PayoutMath</p>
+      <p>Fee, withdrawal and conversion data with the source and the date on every row.
+      Last full check: <strong>2026-12-01</strong>.</p>
+      <p class="tiny">Not affiliated with Upwork, Fiverr, Freelancer.com, Toptal, Contra, PeoplePerHour,
+      Guru, 99designs, Stripe, PayPal or Wise. Not tax, legal or financial advice.</p>
+    </div>
+    <div>
+      <p class="foot-head">Pages</p>
+      <ul>
+        <li><a href="../../index.html">Calculator</a></li>
+        <li><a href="../../fees/index.html">Platform fees</a></li>
+        <li><a href="../../test/index.html">The $20 test</a></li>
+        <li><a href="../../scenarios/index.html">Fee scenarios</a></li>
+        <li><a href="../../research/fee-changes-2026/index.html">Fee changes, 2025-2026</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="foot-head">About the data</p>
+      <ul>
+        <li><a href="../../methods/index.html">Method and sources</a></li>
+        <li><a href="../../about/index.html">About</a></li>
+        <li><a href="../../payoutmath-fee-table.csv">Download the fee table (CSV)</a></li>
+        <li><a href="../../data/fees.json">Machine-readable data (JSON)</a></li>
+        <li><a href="../../privacy/index.html">Privacy</a></li>
+        <li><a href="../../terms/index.html">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

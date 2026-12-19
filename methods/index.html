@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Method: how PayoutMath calculates fees, and every source - PayoutMath</title>
+<meta name="description" content="The formula behind every number, the assumptions stated once, and the full source registry. Checked 2026-12-01.">
+<link rel="canonical" href="https://payoutmath.netlify.app/methods/">
+<meta name="google-site-verification" content="D6wiMIGwfLDRCbOHUpApBOk6BflCLjZa_2w77JU86vc">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Method: how PayoutMath calculates fees, and every source - PayoutMath">
+<meta property="og:description" content="The formula behind every number, the assumptions stated once, and the full source registry. Checked 2026-12-01.">
+<meta property="og:url" content="https://payoutmath.netlify.app/methods/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PayoutMath", "item": "https://payoutmath.netlify.app/"}, {"@type": "ListItem", "position": 2, "name": "Method and sources", "item": "https://payoutmath.netlify.app/methods/"}]}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="PayoutMath home">
+      <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#1256d3"/><path d="M7 16.5 16.5 7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="7.4" cy="7.4" r="2.1" fill="#fff"/><circle cx="16.6" cy="16.6" r="2.1" fill="#fff"/></svg>
+      <span>Payout<b>Math</b></span>
+    </a>
+    <nav class="site-nav" aria-label="Main"><a href="../index.html"><span class="nav-long">Calculator</span><span class="nav-short">Calculator</span></a><a href="../fees/index.html"><span class="nav-long">Platform fees</span><span class="nav-short">Fees</span></a><a href="../test/index.html"><span class="nav-long">The $20 test</span><span class="nav-short">$20 test</span></a><a href="../scenarios/index.html"><span class="nav-long">Scenarios</span><span class="nav-short">Scenarios</span></a><a href="../methods/index.html" aria-current=page><span class="nav-long">Methods</span><span class="nav-short">Methods</span></a></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="wrap page-head">
+  <p class="eyebrow">Method</p>
+  <h1>How every number on this site is produced</h1>
+  <p class="lede">Every figure comes from a page we opened, and carries the date we opened it. Where a platform publishes
+  two different numbers for the same fee, both are shown. Where a platform publishes nothing, the cell says
+  &ldquo;not published&rdquo; instead of a plausible guess.</p>
+  <p class="sub"><span class="checked">checked 2026-12-01</span></p>
+</section>
+
+<section class="wrap">
+  <h2>The formula</h2>
+  <pre class="formula">platform fee   = amount x platform fee %
+after platform = amount - platform fee
+payout cost    = flat withdrawal fee + (after platform x route %)
+conversion     = (after platform - payout cost) x conversion %
+net            = after platform - payout cost - conversion
+net rate       = net / amount
+
+$20 test       = flat withdrawal fee / 0.05        (payout where the fee is 5%)
+order needed   = that payout / (1 - platform fee %)
+</pre>
+  <p>That is the whole model. It has no tax line, no unpaid-hours line and no client-side line, on purpose: those are the
+  three places where a fee calculator starts giving advice.</p>
+</section>
+
+<section class="wrap">
+  <h2>The assumptions, stated once</h2>
+  <div class="table-wrap"><table class="fees"><thead><tr><th scope="col">Item</th><th scope="col">What we assume, and why</th></tr></thead><tbody><tr><td class="">Conversion cost</td><td class="">2.0% unless the route row says otherwise. Payoneer advertises 1.2%-4%; PayPal's spread is 3% (4% on some transactions). Upwork says its local-currency rate 'includes currency conversion costs' and does not publish the size of that cost.</td></tr><tr><td class="">Platform fee</td><td class="">The calculator starts at 0% and you pick 0 / 5 / 10 / 15%, because Upwork's own fee is set per contract between 0% and 15% and is not knowable before the offer.</td></tr><tr><td class="">Taxes</td><td class="">Not modelled, anywhere. Not one page on this site calculates a tax.</td></tr><tr><td class="">Card and bank fees on the receiving end</td><td class="">Not modelled. Some banks charge an incoming wire fee; that fee appears on your statement, not in any platform document.</td></tr></tbody></table></div>
+  <p>When a route&rsquo;s conversion cost is an assumption rather than a published number, the row says so. The calculator
+  lets you replace it with the number on your own statement, and that number is the only one that was ever right.</p>
+</section>
+
+<section class="wrap">
+  <h2>Source registry</h2>
+  <p>36 sources: 31 primary (the platform&rsquo;s or the
+  processor&rsquo;s own page) and 5 secondary (community reports,
+  independent trackers, and the exchange-rate feed). A secondary source is never used for a fee a primary page states.</p>
+  <div class="table-wrap"><table class="sources"><thead><tr><th scope="col">Source</th><th scope="col">URL</th><th scope="col">Type</th><th scope="col">Checked</th></tr></thead><tbody><tr><td class="">Upwork Help - Learn about the Freelancer Service Fee</td><td class=""><a href="https://support.upwork.com/hc/en-us/articles/211062538-Learn-about-the-Freelancer-Service-Fee" target="_blank" rel="noopener">https://support.upwork.com/hc/en-us/articles/211062538-Learn-about-the-Freelancer-Service-Fee</a></td><td class="">primary</td><td class=""><span class="checked">checked 2026-12-01</span></td></tr><tr><td class="">Upwork Help - What is the Client Marketplace Fee?</td><td class=""><a href="https://support.upwork.com/hc/en-us/articles/4660220468499-What-is-the-Client-Marketplace-Fee" target="_blank" rel="noopener">https://support.upwork.com/hc/en-us/articles/4660220468499-What-is-the-Client-Marketplace-Fee</a></td><td class="">primary</td><td class=""><span class="checked">checked 2026-12-01</span></td></tr><tr><td class="">Upwork - Pricing for clients</td><td class=""><a href="https://www.upwork.com/pricing/client/" target="_blank" rel="noopener">https://www.upwork.com/pricing/client/</a></td><td class="">primary</td><td class=""><span class="checked">checked 2026-12-01</span></td></tr><tr><td class="">Upwork Help - How to get paid on Upwork</td><td class=""><a href="https://support.upwork.com/hc/en-us/articles/211060918-How-to-get-paid-on-Upwork" target="_blank" rel="noopener">https://support.upwork.com/hc/en-us/articles/211060918-How-to-get-paid-on-Upwork</a></td><td class="">primary</td><td class=""><span class="checked">checked 2026-12-01</span></td></tr><tr><td class="">Upwork Help - Direct to U.S. Bank: timing and fees</td><td class=""><a href="https://support.upwork.com/hc/en-us/articles/227022468-Direct-to-U-S-Bank-timing-and-fees-explained" target="_blank" rel="noopener">https://support.upwork.com/hc/en-us/articles/227022468-Direct-to-U-S-Bank-timing-and-fees-explained</a></td><td class="">primary</td><td class=""><span class="checked">checked 2026-12-01</span></td></tr><tr><td class="">Upwork Help - Direct to Local Bank: fees, limits, timing</td><td class=""><a href="https://support.upwork.com/hc/en-us/articles/211060578-What-are-the-fees-limits-and-timing-of-Direct-to-Local-Bank-payments" target="_blank" rel="noopener">https://support.upwork.com/hc/en-us/articles/211060578-What-are-the-fees-limits-and-timing-of-Direct-to-Local-Bank-payments</a></td><td class="">primary</td><td class=""><span class="checked">checked 2026-12-01</span></td></tr><tr><td class="">Upwork Help - Fees and timing of Direct to Wallet payments</td><td class=""><a href="https://support.upwork.com/hc/en-us/articles/115001615787-What-are-the-fees-and-timing-of-Direct-to-Wallet-payments" target="_blank" rel="noopener">https://support.upwork.com/hc/en-us/articles/115001615787-What-are-the-fees-and-timing-of-Direct-to-Wallet-payments</a></td><td class="">primary</td><td class=""><span class="checked">checked 2026-12-01</span></td></tr><tr><td class="">Upwork Help - How quickly Payoneer pays and what fees apply</td><td class=""><a href="https://support.upwork.com/hc/en-us/articles/211064008-How-quickly-Payoneer-pays-and-what-fees-apply" target="_blank" rel="noopener">https://support.upwork.com/hc/en-us/articles/211064008-How-quickly-Payoneer-pays-and-what-fees-apply</a></td><td class="">primary</td><td class=""><span class="checked">checked 2026-12-01</span></td></tr><tr><td class="">Upwork Help - PayPal fees and timing for withdrawals</td><td class=""><a href="https://support.upwork.com/hc/en-us/articles/211063978-What-are-the-PayPal-fees-and-timing-for-withdrawals" target="_blank" rel="noopener">https://support.upwork.com/hc/en-us/articles/211063978-What-are-the-PayPal-fees-and-timing-for-withdrawals</a></td><td class="">primary</td><td class=""><span class="checked">checked 2026-12-01</span></td></tr><tr><td class="">Upwork Help - About Connects: costs, uses, balances</td><td class=""><a href="https://support.upwork.com/hc/en-us/articles/211062898-About-Connects-costs-uses-balances-and-expiration" target="_blank" rel="noopener">https://support.upwork.com/hc/en-us/articles/211062898-About-Connects-costs-uses-balances-and-expiration</a></td><td class="">primary</td><td class=""><span class="checked">checked 2026-12-01</span></td></tr><tr><td class="">Upwork Help - What is the Contract Initiation Fee?</td><td class=""><a href="https://support.upwork.com/hc/en-us/articles/26106318334611-What-is-the-Contract-Initiation-Fee-on-Upwork" target="_blank" rel="noopener">https://support.upwork.com/hc/en-us/articles/26106318334611-What-is-the-Contract-Initiation-Fee-on-Upwork</a></td><td class="">primary</td><td class=""><span class="checked">checked 2026-12-01</span></td></tr><tr><td class="">Fiverr Help - Your earnings page</td><td class=""><a href="https://help.fiverr.com/hc/en-us/articles/9234443621137-Your-earnings-page" target="_blank" rel="noopener">https://help.fiverr.com/hc/en-us/articles/9234443621137-Your-earnings-page</a></td><td class="">primary</td><td class=""><span class="checked">checked 2026-12-01</span></td></tr><tr><td class="">Fiverr Help - Withdrawing your earnings &amp; managing payout methods</td><td class=""><a href="https://help.fiverr.com/hc/en-us/articles/360010530058-Withdrawing-your-earnings-managing-payout-methods" target="_blank" rel="noopener">https://help.fiverr.com/hc/en-us/articles/360010530058-Withdrawing-your-earnings-managing-payout-methods</a></td><td class="">primary</td><td class=""><span class="checked">checked 2026-12-01</span></td></tr><tr><td class="">Fiverr Help - Setting up Payoneer as a payout method</td><td class=""><a href="https://help.fiverr.com/hc/en-us/articles/14257019400465-Setting-up-Payoneer-as-a-payout-method" target="_blank" rel="noopener">https://help.fiverr.com/hc/en-us/articles/14257019400465-Setting-up-Payoneer-as-a-payout-method</a></td><td class="">primary</td><td class=""><span class="checked">checked 2026-12-01</span></td></tr><tr><td class="">Fiverr Help - Paying for orders, extras, or custom offers</td><td class=""><a href="https://help.fiverr.com/hc/en-us/articles/360050216133-Paying-for-orders-extras-or-custom-offers" target="_blank" rel="noopener">https://help.fiverr.com/hc/en-us/articles/360050216133-Paying-for-orders-extras-or-custom-offers</a></td><td class="">primary</td><td class=""><span class="checked">checked 2026-12-01</span></td></tr><tr><td class="">Fiverr Help - How Fiverr works for clients</td><td class=""><a href="https://help.fiverr.com/hc/en-us/articles/360010558038-How-Fiverr-works-for-clients" target="_blank" rel="noopener">https://help.fiverr.com/hc/en-us/articles/360010558038-How-Fiverr-works-for-clients</a></td><td class="">primary</td><td class=""><span class="checked">checked 2026-12-01</span></td></tr><tr><td class="">Fiverr - Payment Terms of Service</td><td class=""><a href="https://www.fiverr.com/legal-portal/legal-terms/payment-terms-of-service" target="_blank" rel="noopener">https://www.fiverr.com/legal-portal/legal-terms/payment-terms-of-service</a></td><td class="">primary</td><td class=""><span class="checked">checked 2026-12-01</span></td></tr><tr><td class="">Freelancer.com - Fees and Charges</td><td class=""><a href="https://www.freelancer.com/feesandcharges" target="_blank" rel="noopener">https://www.freelancer.com/feesandcharges</a></td><td class="">primary</td><td class=""><span class="checked">checked 2026-12-01</span></td></tr><tr><td class="">Toptal - Talent FAQs (payments)</td><td class=""><a href="https://www.toptal.com/freelance-jobs/faq" target="_blank" rel="noopener">https://www.toptal.com/freelance-jobs/faq</a></td><td class="">primary</td><td class=""><span class="checked">checked 2026-12-01</span></td></tr><tr><td class="">Contra Help - Fees overview</td><td class=""><a href="https://help.contra.com/en/articles/9322934-fees-overview" target="_blank" rel="noopener">https://help.contra.com/en/articles/9322934-fees-overview</a></td><td class="">primary</td><td class=""><span class="checked">checked 2026-12-01</span></td></tr><tr><td class="">Contra - Pricing</td><td class=""><a href="https://contra.com/pricing" target="_blank" rel="noopener">https://contra.com/pricing</a></td><td class="">primary</td><td class=""><span class="checked">checked 2026-12-01</span></td></tr><tr><td class="">PeoplePerHour Support - Freelancer commission fees</td><td class=""><a href="https://support.peopleperhour.com/hc/en-us/articles/205218337-Freelancer-commission-fees" target="_blank" rel="noopener">https://support.peopleperhour.com/hc/en-us/articles/205218337-Freelancer-commission-fees</a></td><td class="">primary</td><td class=""><span class="checked">checked 2026-12-01</span></td></tr><tr><td class="">PeoplePerHour - Terms and Conditions (fee structure)</td><td class=""><a href="https://www.peopleperhour.com/static/terms" target="_blank" rel="noopener">https://www.peopleperhour.com/static/terms</a></td><td class="">primary</td><td class=""><span class="checked">checked 2026-12-01</span></td></tr><tr><td class="">Guru - Pricing for freelancers</td><td class=""><a href="https://www.guru.com/pricing-freelancer/" target="_blank" rel="noopener">https://www.guru.com/pricing-freelancer/</a></td><td class="">primary</td><td class=""><span class="checked">checked 2026-12-01</span></td></tr><tr><td class="">Guru Help - Job Fee</td><td class=""><a href="https://www.guru.com/help/freelancer/job-fee/" target="_blank" rel="noopener">https://www.guru.com/help/freelancer/job-fee/</a></td><td class="">primary</td><td class=""><span class="checked">checked 2026-12-01</span></td></tr><tr><td class="">99designs Help - What is a platform fee?</td><td class=""><a href="https://support.99designs.com/hc/en-us/articles/360022206031-What-is-a-platform-fee" target="_blank" rel="noopener">https://support.99designs.com/hc/en-us/articles/360022206031-What-is-a-platform-fee</a></td><td class="">primary</td><td class=""><span class="checked">checked 2026-12-01</span></td></tr><tr><td class="">99designs - For designers (fees and introduction fee)</td><td class=""><a href="https://99designs.com/designers" target="_blank" rel="noopener">https://99designs.com/designers</a></td><td class="">primary</td><td class=""><span class="checked">checked 2026-12-01</span></td></tr><tr><td class="">Stripe - Pricing &amp; Fees</td><td class=""><a href="https://stripe.com/pricing" target="_blank" rel="noopener">https://stripe.com/pricing</a></td><td class="">primary</td><td class=""><span class="checked">checked 2026-12-01</span></td></tr><tr><td class="">PayPal - Merchant and business fees (US)</td><td class=""><a href="https://www.paypal.com/us/business/paypal-business-fees" target="_blank" rel="noopener">https://www.paypal.com/us/business/paypal-business-fees</a></td><td class="">primary</td><td class=""><span class="checked">checked 2026-12-01</span></td></tr><tr><td class="">Wise - Fees &amp; pricing</td><td class=""><a href="https://wise.com/us/pricing/" target="_blank" rel="noopener">https://wise.com/us/pricing/</a></td><td class="">primary</td><td class=""><span class="checked">checked 2026-12-01</span></td></tr><tr><td class="">Wise - Fees for receiving and adding money</td><td class=""><a href="https://wise.com/us/pricing/receive" target="_blank" rel="noopener">https://wise.com/us/pricing/receive</a></td><td class="">primary</td><td class=""><span class="checked">checked 2026-12-01</span></td></tr><tr><td class="">Wise conversion fees by currency, $1,000 business transfer (independent snapshot)</td><td class=""><a href="https://startglobal.co/tools/wise-fee-calculator/" target="_blank" rel="noopener">https://startglobal.co/tools/wise-fee-calculator/</a></td><td class="">secondary</td><td class=""><span class="checked">checked 2026-12-01</span></td></tr><tr><td class="">exchangerate-api.com - USD reference rates</td><td class=""><a href="https://www.exchangerate-api.com/" target="_blank" rel="noopener">https://www.exchangerate-api.com/</a></td><td class="">secondary</td><td class=""><span class="checked">checked 2026-12-01</span></td></tr><tr><td class="">r/Upwork - 'Upwork is squeezing us dry again: $2.99 fee for previously FREE U.S. Bank withdrawals' (2026-08-04)</td><td class=""><a href="https://www.reddit.com/r/Upwork/comments/1vf73qf/upwork_is_squeezing_us_dry_again_299_fee_for/" target="_blank" rel="noopener">https://www.reddit.com/r/Upwork/comments/1vf73qf/upwork_is_squeezing_us_dry_again_299_fee_for/</a></td><td class="">secondary</td><td class=""><span class="checked">checked 2026-12-01</span></td></tr><tr><td class="">r/Upwork - 'Did you notice? Upwork silently bumped the freelancer fee to 15%' (2026-09-12)</td><td class=""><a href="https://www.reddit.com/r/Upwork/comments/1wea6hf/did_you_notice_upwork_silently_bumped_the/" target="_blank" rel="noopener">https://www.reddit.com/r/Upwork/comments/1wea6hf/did_you_notice_upwork_silently_bumped_the/</a></td><td class="">secondary</td><td class=""><span class="checked">checked 2026-12-01</span></td></tr><tr><td class="">countworthy.com - Fiverr fee calculator (both Fiverr wordings compared)</td><td class=""><a href="https://countworthy.com/fiverr-fee-calculator" target="_blank" rel="noopener">https://countworthy.com/fiverr-fee-calculator</a></td><td class="">secondary</td><td class=""><span class="checked">checked 2026-12-01</span></td></tr></tbody></table></div>
+</section>
+
+<section class="wrap">
+  <h2>What counts as a disagreement</h2>
+  <p>A row is logged as a disagreement only when two live pages, both read on 2026-12-01, give different answers to the same
+  question about the same fee. Not: a page that is obviously archived, a blog quoting an old number, or a fee that differs
+  by country on purpose. Where a page gives a range and another gives a point inside that range, that is a disagreement
+  worth showing, because the point is the one people quote.</p>
+  <p>We do not average the two numbers, and we do not pick the one we prefer. When the difference changes what you receive,
+  the checkout or withdrawal screen decides &mdash; and we say so on the page.</p>
+</section>
+
+<section class="wrap">
+  <h2>Corrections</h2>
+  <p>If your statement shows a different figure, that figure is more authoritative than this site. Send it with the date
+  and the platform, and the row changes with your date on it. That is the whole update process, and it is why the dates
+  are printed on every page.</p>
+  <p><a href="../about/index.html">About and contact</a></p>
+</section>
+
+<section class="wrap">
+  <h2>What this site refuses to do</h2>
+  <ul class="limits"><li>Publish an estimated search volume, or a market rate it cannot verify.</li><li>Calculate a tax, a VAT rate or a withholding amount.</li><li>Present a fixed exchange rate as authoritative.</li><li>Show a payment button. There is none anywhere on this site.</li></ul>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="foot-brand">PayoutMath</p>
+      <p>Fee, withdrawal and conversion data with the source and the date on every row.
+      Last full check: <strong>2026-12-01</strong>.</p>
+      <p class="tiny">Not affiliated with Upwork, Fiverr, Freelancer.com, Toptal, Contra, PeoplePerHour,
+      Guru, 99designs, Stripe, PayPal or Wise. Not tax, legal or financial advice.</p>
+    </div>
+    <div>
+      <p class="foot-head">Pages</p>
+      <ul>
+        <li><a href="../index.html">Calculator</a></li>
+        <li><a href="../fees/index.html">Platform fees</a></li>
+        <li><a href="../test/index.html">The $20 test</a></li>
+        <li><a href="../scenarios/index.html">Fee scenarios</a></li>
+        <li><a href="../research/fee-changes-2026/index.html">Fee changes, 2025-2026</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="foot-head">About the data</p>
+      <ul>
+        <li><a href="../methods/index.html">Method and sources</a></li>
+        <li><a href="../about/index.html">About</a></li>
+        <li><a href="../payoutmath-fee-table.csv">Download the fee table (CSV)</a></li>
+        <li><a href="../data/fees.json">Machine-readable data (JSON)</a></li>
+        <li><a href="../privacy/index.html">Privacy</a></li>
+        <li><a href="../terms/index.html">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

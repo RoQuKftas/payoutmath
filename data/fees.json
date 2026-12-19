@@ -1,0 +1,1574 @@
+{
+ "site": {
+  "name": "PayoutMath",
+  "base": "https://payoutmath.netlify.app",
+  "checked": "2026-12-01",
+  "tagline": "What actually reaches your bank, and where the platforms' own fee pages disagree.",
+  "contact": "corrections@payoutmath.com"
+ },
+ "checked": "2026-12-01",
+ "fx": {
+  "checked": "2026-12-01",
+  "source": "exchangerate-api.com USD reference rates",
+  "url": "https://www.exchangerate-api.com/",
+  "rates": {
+   "USD": 1.0,
+   "PHP": 63.77,
+   "INR": 92.38,
+   "PKR": 276.76,
+   "KES": 130.18,
+   "NGN": 1370.89,
+   "BDT": 125.59,
+   "EGP": 54.41,
+   "IDR": 18373.16,
+   "VND": 25849.61,
+   "LKR": 332.88,
+   "GBP": 0.7667,
+   "EUR": 0.9183
+  }
+ },
+ "assumptions": [
+  {
+   "item": "Conversion cost",
+   "note": "2.0% unless the route row says otherwise. Payoneer advertises 1.2%-4%; PayPal's spread is 3% (4% on some transactions). Upwork says its local-currency rate 'includes currency conversion costs' and does not publish the size of that cost."
+  },
+  {
+   "item": "Platform fee",
+   "note": "The calculator starts at 0% and you pick 0 / 5 / 10 / 15%, because Upwork's own fee is set per contract between 0% and 15% and is not knowable before the offer."
+  },
+  {
+   "item": "Taxes",
+   "note": "Not modelled, anywhere. Not one page on this site calculates a tax."
+  },
+  {
+   "item": "Card and bank fees on the receiving end",
+   "note": "Not modelled. Some banks charge an incoming wire fee; that fee appears on your statement, not in any platform document."
+  }
+ ],
+ "sources": {
+  "upwork_fee": {
+   "label": "Upwork Help - Learn about the Freelancer Service Fee",
+   "url": "https://support.upwork.com/hc/en-us/articles/211062538-Learn-about-the-Freelancer-Service-Fee",
+   "type": "primary"
+  },
+  "upwork_client_fee": {
+   "label": "Upwork Help - What is the Client Marketplace Fee?",
+   "url": "https://support.upwork.com/hc/en-us/articles/4660220468499-What-is-the-Client-Marketplace-Fee",
+   "type": "primary"
+  },
+  "upwork_pricing": {
+   "label": "Upwork - Pricing for clients",
+   "url": "https://www.upwork.com/pricing/client/",
+   "type": "primary"
+  },
+  "upwork_pay": {
+   "label": "Upwork Help - How to get paid on Upwork",
+   "url": "https://support.upwork.com/hc/en-us/articles/211060918-How-to-get-paid-on-Upwork",
+   "type": "primary"
+  },
+  "upwork_us_bank": {
+   "label": "Upwork Help - Direct to U.S. Bank: timing and fees",
+   "url": "https://support.upwork.com/hc/en-us/articles/227022468-Direct-to-U-S-Bank-timing-and-fees-explained",
+   "type": "primary"
+  },
+  "upwork_local_bank": {
+   "label": "Upwork Help - Direct to Local Bank: fees, limits, timing",
+   "url": "https://support.upwork.com/hc/en-us/articles/211060578-What-are-the-fees-limits-and-timing-of-Direct-to-Local-Bank-payments",
+   "type": "primary"
+  },
+  "upwork_wallet": {
+   "label": "Upwork Help - Fees and timing of Direct to Wallet payments",
+   "url": "https://support.upwork.com/hc/en-us/articles/115001615787-What-are-the-fees-and-timing-of-Direct-to-Wallet-payments",
+   "type": "primary"
+  },
+  "upwork_payoneer": {
+   "label": "Upwork Help - How quickly Payoneer pays and what fees apply",
+   "url": "https://support.upwork.com/hc/en-us/articles/211064008-How-quickly-Payoneer-pays-and-what-fees-apply",
+   "type": "primary"
+  },
+  "upwork_paypal": {
+   "label": "Upwork Help - PayPal fees and timing for withdrawals",
+   "url": "https://support.upwork.com/hc/en-us/articles/211063978-What-are-the-PayPal-fees-and-timing-for-withdrawals",
+   "type": "primary"
+  },
+  "upwork_connects": {
+   "label": "Upwork Help - About Connects: costs, uses, balances",
+   "url": "https://support.upwork.com/hc/en-us/articles/211062898-About-Connects-costs-uses-balances-and-expiration",
+   "type": "primary"
+  },
+  "upwork_initiation": {
+   "label": "Upwork Help - What is the Contract Initiation Fee?",
+   "url": "https://support.upwork.com/hc/en-us/articles/26106318334611-What-is-the-Contract-Initiation-Fee-on-Upwork",
+   "type": "primary"
+  },
+  "fiverr_earnings": {
+   "label": "Fiverr Help - Your earnings page",
+   "url": "https://help.fiverr.com/hc/en-us/articles/9234443621137-Your-earnings-page",
+   "type": "primary"
+  },
+  "fiverr_withdraw": {
+   "label": "Fiverr Help - Withdrawing your earnings & managing payout methods",
+   "url": "https://help.fiverr.com/hc/en-us/articles/360010530058-Withdrawing-your-earnings-managing-payout-methods",
+   "type": "primary"
+  },
+  "fiverr_payoneer": {
+   "label": "Fiverr Help - Setting up Payoneer as a payout method",
+   "url": "https://help.fiverr.com/hc/en-us/articles/14257019400465-Setting-up-Payoneer-as-a-payout-method",
+   "type": "primary"
+  },
+  "fiverr_buyers": {
+   "label": "Fiverr Help - Paying for orders, extras, or custom offers",
+   "url": "https://help.fiverr.com/hc/en-us/articles/360050216133-Paying-for-orders-extras-or-custom-offers",
+   "type": "primary"
+  },
+  "fiverr_clients": {
+   "label": "Fiverr Help - How Fiverr works for clients",
+   "url": "https://help.fiverr.com/hc/en-us/articles/360010558038-How-Fiverr-works-for-clients",
+   "type": "primary"
+  },
+  "fiverr_terms": {
+   "label": "Fiverr - Payment Terms of Service",
+   "url": "https://www.fiverr.com/legal-portal/legal-terms/payment-terms-of-service",
+   "type": "primary"
+  },
+  "fln_fees": {
+   "label": "Freelancer.com - Fees and Charges",
+   "url": "https://www.freelancer.com/feesandcharges",
+   "type": "primary"
+  },
+  "toptal_faq": {
+   "label": "Toptal - Talent FAQs (payments)",
+   "url": "https://www.toptal.com/freelance-jobs/faq",
+   "type": "primary"
+  },
+  "contra_fees": {
+   "label": "Contra Help - Fees overview",
+   "url": "https://help.contra.com/en/articles/9322934-fees-overview",
+   "type": "primary"
+  },
+  "contra_pricing": {
+   "label": "Contra - Pricing",
+   "url": "https://contra.com/pricing",
+   "type": "primary"
+  },
+  "pph_fees": {
+   "label": "PeoplePerHour Support - Freelancer commission fees",
+   "url": "https://support.peopleperhour.com/hc/en-us/articles/205218337-Freelancer-commission-fees",
+   "type": "primary"
+  },
+  "pph_terms": {
+   "label": "PeoplePerHour - Terms and Conditions (fee structure)",
+   "url": "https://www.peopleperhour.com/static/terms",
+   "type": "primary"
+  },
+  "guru_pricing": {
+   "label": "Guru - Pricing for freelancers",
+   "url": "https://www.guru.com/pricing-freelancer/",
+   "type": "primary"
+  },
+  "guru_jobfee": {
+   "label": "Guru Help - Job Fee",
+   "url": "https://www.guru.com/help/freelancer/job-fee/",
+   "type": "primary"
+  },
+  "99d_fee": {
+   "label": "99designs Help - What is a platform fee?",
+   "url": "https://support.99designs.com/hc/en-us/articles/360022206031-What-is-a-platform-fee",
+   "type": "primary"
+  },
+  "99d_designers": {
+   "label": "99designs - For designers (fees and introduction fee)",
+   "url": "https://99designs.com/designers",
+   "type": "primary"
+  },
+  "stripe_pricing": {
+   "label": "Stripe - Pricing & Fees",
+   "url": "https://stripe.com/pricing",
+   "type": "primary"
+  },
+  "paypal_fees": {
+   "label": "PayPal - Merchant and business fees (US)",
+   "url": "https://www.paypal.com/us/business/paypal-business-fees",
+   "type": "primary"
+  },
+  "wise_pricing": {
+   "label": "Wise - Fees & pricing",
+   "url": "https://wise.com/us/pricing/",
+   "type": "primary"
+  },
+  "wise_receive": {
+   "label": "Wise - Fees for receiving and adding money",
+   "url": "https://wise.com/us/pricing/receive",
+   "type": "primary"
+  },
+  "wise_corridors": {
+   "label": "Wise conversion fees by currency, $1,000 business transfer (independent snapshot)",
+   "url": "https://startglobal.co/tools/wise-fee-calculator/",
+   "type": "secondary"
+  },
+  "fx_source": {
+   "label": "exchangerate-api.com - USD reference rates",
+   "url": "https://www.exchangerate-api.com/",
+   "type": "secondary"
+  },
+  "reddit_us_bank": {
+   "label": "r/Upwork - 'Upwork is squeezing us dry again: $2.99 fee for previously FREE U.S. Bank withdrawals' (2026-08-04)",
+   "url": "https://www.reddit.com/r/Upwork/comments/1vf73qf/upwork_is_squeezing_us_dry_again_299_fee_for/",
+   "type": "secondary"
+  },
+  "reddit_15pct": {
+   "label": "r/Upwork - 'Did you notice? Upwork silently bumped the freelancer fee to 15%' (2026-09-12)",
+   "url": "https://www.reddit.com/r/Upwork/comments/1wea6hf/did_you_notice_upwork_silently_bumped_the/",
+   "type": "secondary"
+  },
+  "countworthy_fiverr": {
+   "label": "countworthy.com - Fiverr fee calculator (both Fiverr wordings compared)",
+   "url": "https://countworthy.com/fiverr-fee-calculator",
+   "type": "secondary"
+  }
+ },
+ "contradictions": [
+  {
+   "id": "upwork-client-fee",
+   "platform": "upwork",
+   "item": "Upwork client marketplace fee",
+   "a_label": "Upwork pricing page, headline",
+   "a_text": "Basic plan: 5% service fee ('a $100 contract would cost $105')",
+   "a_src": "upwork_pricing",
+   "b_label": "Upwork pricing page, same page's FAQ",
+   "b_text": "'For the Basic plan, when you hire on Upwork, you pay a 7.99% Marketplace fee on all payments' - and, in the next FAQ answer, 'a 3% or 5% Marketplace fee'",
+   "b_src": "upwork_pricing",
+   "c_label": "Upwork Help, client marketplace fee",
+   "c_text": "'Most clients pay a 5% Client Marketplace Fee ... Depending on your location, a 7.99% fee may apply instead. Eligible clients who pay with a U.S. bank account (ACH) pay a reduced 3% fee.'",
+   "c_src": "upwork_client_fee",
+   "meaning": "One fee, three numbers, all on Upwork's own pages on the same day. If a client quotes you 'the fee is 7.99%' or 'the fee is 5%', both are quoting Upwork. The rate is real; the single-number claim is not.",
+   "our_take": "The fee is location- and payment-method-dependent. We show the range and the source for each number instead of picking one."
+  },
+  {
+   "id": "upwork-freelancer-fee",
+   "platform": "upwork",
+   "item": "Upwork freelancer service fee",
+   "a_label": "Upwork Help, fee article",
+   "a_text": "'The fee ranges from 0% to 15% per contract' - set per contract, locked when the contract is sent",
+   "a_src": "upwork_fee",
+   "b_label": "Same article, worked examples",
+   "b_text": "Both worked examples use 10% ('If your fee is 10%...') and Enterprise is described as 'typically 10%'",
+   "b_src": "upwork_fee",
+   "c_label": "Community reports, Sept 2026",
+   "c_text": "Freelancers report 15% on new contracts with no notice email (r/Upwork, 68 comments)",
+   "c_src": "reddit_15pct",
+   "meaning": "Every calculator that defaults to 10% is showing you a number Upwork stopped guaranteeing in May 2025. The percentage is on the offer; nobody can tell you it before then.",
+   "our_take": "We never print one number for this fee. Our calculator starts at 0% and shows 0/5/10/15% side by side."
+  },
+  {
+   "id": "upwork-us-bank",
+   "platform": "upwork",
+   "item": "Upwork withdrawal to a U.S. bank account",
+   "a_label": "Upwork Help, Direct to U.S. Bank",
+   "a_text": "Free for freelancers with a U.S. tax address; $2.99 per withdrawal for tax addresses outside the U.S. from 2026-09-01",
+   "a_src": "upwork_us_bank",
+   "b_label": "Same page, before 2026-09-01 / community record",
+   "b_text": "The fee did not exist before 2026-09-01; withdrawals scheduled earlier stay free. Freelancers found it by reaching the confirmation screen (r/Upwork, 129 upvotes)",
+   "b_src": "reddit_us_bank",
+   "c_label": null,
+   "c_text": null,
+   "meaning": "A free route became a paid one, and the amount depends on your tax address rather than where the money lands. Old screenshots and old calculators still say free.",
+   "our_take": "Any page or calculator that lists this route as free is out of date. Ours is dated."
+  },
+  {
+   "id": "upwork-payoneer-amount",
+   "platform": "upwork",
+   "item": "Upwork's fee on a Payoneer withdrawal",
+   "a_label": "Upwork Help, Payoneer",
+   "a_text": "'We charge a small per-transfer fee when you withdraw to Payoneer' - no amount given",
+   "a_src": "upwork_payoneer",
+   "b_label": "Upwork Help, PayPal",
+   "b_text": "'Upwork charges a small fee per transfer' - also no amount; 'To see the current Upwork fee: Account settings > Withdrawals'",
+   "b_src": "upwork_paypal",
+   "c_label": null,
+   "c_text": null,
+   "meaning": "Two routes, two descriptions, zero numbers. This is the one place where our table cannot give you a figure, and we would rather say so than invent $1.",
+   "our_take": "Marked 'not published'. The threshold on our $20 test page for these routes is '20x whatever your withdrawal screen shows'."
+  },
+  {
+   "id": "fiverr-small-order",
+   "platform": "fiverr",
+   "item": "Fiverr's small-order fee for clients",
+   "a_label": "Fiverr Help, 'Paying for orders, extras, or custom offers'",
+   "a_text": "5.5% service fee plus a $3.50 fee on orders under $200",
+   "a_src": "fiverr_buyers",
+   "b_label": "Fiverr Help, 'How Fiverr works for clients'",
+   "b_text": "5.5% service fee plus an additional $3.00 on orders under $100",
+   "b_src": "fiverr_clients",
+   "c_label": "Payment Terms",
+   "c_text": "5.5% plus a US$3.50 small-order fee on purchases under US$200 (as of September 2025)",
+   "c_src": "fiverr_terms",
+   "meaning": "Under $100 you cannot tell whether the client is charged $3.00 or $3.50, and the two thresholds are different. It does not touch your 80%, but it changes what the client is quoted - which decides whether a $95 order closes.",
+   "our_take": "Both numbers are live today. We show both and note the checkout screen as the tie-breaker."
+  },
+  {
+   "id": "fiverr-payoneer-bank",
+   "platform": "fiverr",
+   "item": "Fiverr bank transfer via Payoneer",
+   "a_label": "Fiverr Help, 'Withdrawing your earnings'",
+   "a_text": "Bank Transfer (via Payoneer): $1, minimum $20 - with no separate price for local currency vs USD",
+   "a_src": "fiverr_withdraw",
+   "b_label": "Fiverr Help, 'Setting up Payoneer as a payout method'",
+   "b_text": "Bank Transfer via Payoneer, local currency: $3; the same method as a USD wire: $1",
+   "b_src": "fiverr_payoneer",
+   "c_label": null,
+   "c_text": null,
+   "meaning": "The $1 you budget for a bank transfer becomes $3 if you withdraw in your own currency - which is what most sellers outside the US do. On a $25 payout that is 12% of the order, not 4%.",
+   "our_take": "Our tables show both rows. The $20-test thresholds are calculated on the $3 figure, because that is the one a local-currency withdrawal actually pays."
+  },
+  {
+   "id": "fiverr-early-payout",
+   "platform": "fiverr",
+   "item": "Fiverr clearance and Early Payout",
+   "a_label": "Fiverr Help, earnings",
+   "a_text": "Earnings clear 14 days after order completion for standard sellers; Early Payout is available to eligible sellers",
+   "a_src": "fiverr_earnings",
+   "b_label": "Clearance period",
+   "b_text": "The 14-day window is why a month of small orders is often one payout rather than ten - which is the cheapest fix for the $3 problem",
+   "b_src": "fiverr_withdraw",
+   "c_label": null,
+   "c_text": null,
+   "meaning": "Waiting is free. Batching withdrawals across orders is the only lever in this table that costs nothing at all.",
+   "our_take": "The $20 test is a batching rule before it is a pricing rule."
+  },
+  {
+   "id": "freelancer-minimum",
+   "platform": "freelancer-com",
+   "item": "Freelancer.com withdrawal floor",
+   "a_label": "Fees and Charges, withdrawal table",
+   "a_text": "PayPal / Express / Skrill / Payoneer card: $1 per withdrawal; international wire $25",
+   "a_src": "fln_fees",
+   "b_label": "Same page, next line",
+   "b_text": "'We impose a minimum withdrawal, after fees, of USD $50.'",
+   "b_src": "fln_fees",
+   "c_label": "Same page, bidding",
+   "c_text": "'Bidding on projects is free' - but a $20 minimum account balance must be held before placing any bid",
+   "c_src": "fln_fees",
+   "meaning": "The $1 fee passes the $20 test at any size; the $50 floor means the test never gets applied. On this platform the constraint is the floor, not the fee.",
+   "our_take": "We show the floor on every Freelancer.com row. A $40 order cannot be paid out until it is $50."
+  },
+  {
+   "id": "freelancer-project-fee",
+   "platform": "freelancer-com",
+   "item": "Freelancer.com project fee on small projects",
+   "a_label": "Fees and Charges",
+   "a_text": "Fixed-price: '10% or $5.00 USD, whichever is greater'; hourly: 10%",
+   "a_src": "fln_fees",
+   "b_label": "The arithmetic of 'whichever is greater'",
+   "b_text": "At $10 the fee is 50%; at $20 it is 25%; it only becomes 10% at $50",
+   "b_src": "fln_fees",
+   "c_label": "FAQ on the same page",
+   "c_text": "'Freelancers pay a project fee of 10% of the project value or $5.00 USD' - the $5 floor is easy to read past",
+   "c_src": "fln_fees",
+   "meaning": "A 10% headline is a 50% fee on a $10 job. No calculator that asks you for 'a percentage' can show this.",
+   "our_take": "We compute the floor explicitly and flag every order under $50."
+  },
+  {
+   "id": "contra-commission",
+   "platform": "contra",
+   "item": "Contra's '0% commission'",
+   "a_label": "Contra marketing",
+   "a_text": "'Keep 100% of what you earn' / '0% commission fee'",
+   "a_src": "contra_pricing",
+   "b_label": "Contra Help, fees overview",
+   "b_text": "Free plan: $15 platform fee on payments of $1-$499, $29 on $500+; Pro ($29/mo or $199/yr) removes it",
+   "b_src": "contra_fees",
+   "c_label": "Contra Help, payouts",
+   "c_text": "PayPal payout 2%; Payoneer $3 + 1-2%; local bank $1.25-$25 depending on the country",
+   "c_src": "contra_fees",
+   "meaning": "0% is true of the commission line and false of the invoice. A $300 payment on the free plan loses $15 (5%) before any payout fee.",
+   "our_take": "The calculator treats Contra's platform fee as a fixed fee, not a percentage."
+  },
+  {
+   "id": "toptal-cut",
+   "platform": "toptal",
+   "item": "What Toptal takes from talent",
+   "a_label": "Toptal FAQ",
+   "a_text": "'Talent members set their own rates and Toptal does not take a cut from that.'",
+   "a_src": "toptal_faq",
+   "b_label": "Toptal FAQ, elsewhere",
+   "b_text": "Toptal earns from the client side; the gap between the client's rate and yours is not published anywhere",
+   "b_src": "toptal_faq",
+   "c_label": null,
+   "c_text": null,
+   "meaning": "Both statements are compatible, and together they mean your cost is inside the rate you are offered rather than deducted from it. Nobody outside Toptal can print the margin.",
+   "our_take": "We publish the structure (client rate, your rate, unpublished gap) and refuse to invent a percentage for the gap."
+  },
+  {
+   "id": "pph-bands",
+   "platform": "peopleperhour",
+   "item": "PeoplePerHour's fee bands",
+   "a_label": "PPH support article",
+   "a_text": "20% below £250 lifetime billing per buyer; 7.5% between £250 and £5,000; 3.5% above £5,000; minimum £1 per invoice",
+   "a_src": "pph_fees",
+   "b_label": "The same article, example",
+   "b_text": "'Rosa designs a website ... charges £500 ... charged 20% on the first £250 and 7.5% on the remaining £250' - i.e. bands apply to slices",
+   "b_src": "pph_fees",
+   "c_label": "Terms",
+   "c_text": "Fee structure repeated identically; the page does not state whether a band applies to the slice or the whole invoice",
+   "c_src": "pph_terms",
+   "meaning": "The example settles it (slices), the fee table does not. A calculator that multiplies the whole invoice by 20% overstates a first £500 job.",
+   "our_take": "We use slices, the way the worked example does, and say so."
+  },
+  {
+   "id": "guru-employer-share",
+   "platform": "guru",
+   "item": "Guru's job fee, and who pays it",
+   "a_label": "Guru pricing",
+   "a_text": "Job fee 9% Basic (free) down to 5% Executive ($49.95/mo); membership from $11.95/mo",
+   "a_src": "guru_pricing",
+   "b_label": "Guru Help, Job Fee",
+   "b_text": "'Depending on your Agreement, the Employer can contribute up to 5% towards your job fee' - a 9% fee can be 4% in practice",
+   "b_src": "guru_jobfee",
+   "c_label": null,
+   "c_text": null,
+   "meaning": "The advertised rate is a ceiling. The floor depends on a negotiation most freelancers never have.",
+   "our_take": "We show both the plan rate and the rate after the employer's maximum contribution."
+  },
+  {
+   "id": "99designs-intro",
+   "platform": "99designs",
+   "item": "99designs introduction fee",
+   "a_label": "99designs, for designers",
+   "a_text": "'we charge a USD$100 introduction fee (spread out over the client's first USD$500 charges)'",
+   "a_src": "99d_designers",
+   "b_label": "99designs Help, platform fee",
+   "b_text": "Describes it as a 'client introduction fee ... only applied to the first $500 of paid invoices with new clients'",
+   "b_src": "99d_fee",
+   "c_label": "Designer platform fee",
+   "c_text": "Flat 5% (Top), 10% (Mid), 15% (Entry) of the designer's side, plus the client's separate 5%",
+   "c_src": "99d_fee",
+   "meaning": "One page says the fee is charged to you, the other describes it from the client's side. Either way a $200 first job with a new client loses $40 to the introduction fee alone.",
+   "our_take": "Treat the $100 as paid by the designer, amortised over the first $500 with that client."
+  },
+  {
+   "id": "paypal-rate",
+   "platform": "direct-clients",
+   "item": "PayPal's rate on an invoice",
+   "a_label": "PayPal merchant fees, invoicing",
+   "a_text": "Invoicing via PayPal Checkout: 3.49% + fixed fee; by card or wallet: 2.99% + fixed fee; Pay Later 4.99%",
+   "a_src": "paypal_fees",
+   "b_label": "Same page, international",
+   "b_text": "+1.50% on all commercial transactions when the sender is outside your market; conversion spread 3% (4% on some transactions)",
+   "b_src": "paypal_fees",
+   "c_label": "Fixed fee",
+   "c_text": "$0.49 for USD, £0.39, €0.39, ₱25.00 - the fixed fee is charged in the currency you receive",
+   "c_src": "paypal_fees",
+   "meaning": "'PayPal takes 3%' is three numbers stacked: the method, the buyer's country, and the conversion. A $100 invoice from a client abroad by PayPal Checkout can cost $5.48, not $3.",
+   "our_take": "Our direct-client rows name the method and the country, and add the conversion spread separately."
+  },
+  {
+   "id": "wise-markup",
+   "platform": "direct-clients",
+   "item": "'No markup' on Wise",
+   "a_label": "Wise pricing",
+   "a_text": "'We only use the mid-market rate' - receiving USD by ACH is free, USD SWIFT is $6.11",
+   "a_src": "wise_pricing",
+   "b_label": "Wise conversion prices",
+   "b_text": "Converting $1,000 costs 0.36%-2.32% depending on the currency, plus a fixed fee (INR 0.42% + $0.56; PHP 0.49% + $0.56; KES 0.93% + $2.15)",
+   "b_src": "wise_corridors",
+   "c_label": null,
+   "c_text": null,
+   "meaning": "No markup and no fee are different claims. The fee is small and published per currency; the rate is the real rate. That is the best case in this table, and it is still not 0%.",
+   "our_take": "Wise rows use the per-currency conversion fee, not a flat 2%."
+  }
+ ],
+ "platforms": [
+  {
+   "slug": "upwork",
+   "name": "Upwork",
+   "short": "0%-15% per contract since May 2025",
+   "fee_headline": "0% - 15% per contract",
+   "fee_model": "variable",
+   "default_fee": 10.0,
+   "default_route": "upwork-local-bank",
+   "sample": 500,
+   "intro": "Upwork's freelancer fee is no longer one number. It is set per contract somewhere between 0% and 15%, shown on the offer, and locked once the contract is sent. The $2.99 fee on Direct to U.S. Bank withdrawals (from 2026-09-01) is the second change that most calculators have not caught up with.",
+   "fee_rows": [
+    [
+     "Freelancer service fee",
+     "0%-15% per contract, set per contract",
+     "upwork_fee"
+    ],
+    [
+     "Enterprise clients",
+     "Typically 10%",
+     "upwork_fee"
+    ],
+    [
+     "Direct Contracts",
+     "Reduced fee (client brought to Upwork)",
+     "upwork_fee"
+    ],
+    [
+     "Client marketplace fee, Basic",
+     "5% (7.99% in some locations; 3% with a U.S. bank account)",
+     "upwork_client_fee"
+    ],
+    [
+     "Client marketplace fee, Business Plus",
+     "10% (8% with a U.S. bank account)",
+     "upwork_pricing"
+    ],
+    [
+     "Contract Initiation Fee (client pays)",
+     "$0.99 - $14.99 per new contract",
+     "upwork_initiation"
+    ],
+    [
+     "Connects",
+     "$0.15 each, expire one year after issue",
+     "upwork_connects"
+    ]
+   ],
+   "routes": [
+    {
+     "id": "upwork-local-bank",
+     "label": "Direct to Local Bank",
+     "fixed": 0.99,
+     "min": 5,
+     "pct": 0.0,
+     "fx_pct": 2.0,
+     "fx_label": "2% assumed - Upwork's rate 'includes currency conversion costs', size not published",
+     "time": "Up to 4 business days",
+     "source": "upwork_local_bank",
+     "note": "Minimum $5. The default route for most non-US freelancers, and usually the cheapest published one."
+    },
+    {
+     "id": "upwork-us-bank-intl",
+     "label": "Direct to U.S. Bank (tax address outside the US)",
+     "fixed": 2.99,
+     "min": null,
+     "pct": 0.0,
+     "fx_pct": 0.0,
+     "fx_label": "0% - the account is in USD",
+     "time": "2-5 business days",
+     "source": "upwork_us_bank",
+     "note": "Free before 2026-09-01, $2.99 after. The fee depends on your tax address, not on where the bank is."
+    },
+    {
+     "id": "upwork-us-bank-us",
+     "label": "Direct to U.S. Bank (US tax address)",
+     "fixed": 0.0,
+     "min": null,
+     "pct": 0.0,
+     "us_only": true,
+     "fx_pct": 0.0,
+     "fx_label": "0%",
+     "time": "2-5 business days",
+     "source": "upwork_us_bank",
+     "note": "Only available with a U.S. tax address. Listed so the comparison is complete, not because most readers can use it."
+    },
+    {
+     "id": "upwork-wire",
+     "label": "U.S. Dollar Wire Transfer",
+     "fixed": 50.0,
+     "min": null,
+     "pct": 0.0,
+     "fx_pct": 0.0,
+     "fx_label": "0%",
+     "time": "3-5 business days",
+     "source": "upwork_pay",
+     "note": "The $50 is 5% of $1,000. Below that, it fails the $20 test by a wide margin."
+    },
+    {
+     "id": "upwork-instant-pay",
+     "label": "Instant Pay",
+     "fixed": 2.0,
+     "min": null,
+     "pct": 0.0,
+     "us_only": true,
+     "fx_pct": 0.0,
+     "fx_label": "0%",
+     "time": "Minutes",
+     "source": "upwork_pay",
+     "note": "Listed for U.S. freelancers."
+    },
+    {
+     "id": "upwork-paypal",
+     "label": "PayPal",
+     "fixed": null,
+     "assumed": 1.0,
+     "min": null,
+     "pct": 0.0,
+     "fx_pct": 3.0,
+     "fx_label": "3% assumed - PayPal's conversion spread is 3% (4% on some transactions)",
+     "time": "Instant to 24 hours",
+     "source": "upwork_paypal",
+     "note": "Upwork charges 'a small fee per transfer' and does not publish the amount. $1 is our placeholder, not their number."
+    },
+    {
+     "id": "upwork-payoneer",
+     "label": "Payoneer",
+     "fixed": null,
+     "assumed": 1.0,
+     "min": null,
+     "pct": 0.0,
+     "fx_pct": 2.0,
+     "fx_label": "2% assumed - Payoneer advertises 1.2%-4%",
+     "time": "Within 24 hours",
+     "source": "upwork_payoneer",
+     "note": "Same problem: 'a small per-transfer fee', no amount. Payoneer's own conversion, ATM and card fees are on top."
+    },
+    {
+     "id": "upwork-wallet",
+     "label": "Direct to Wallet (bKash, GCash, JazzCash, M-Pesa, OVO...)",
+     "fixed": null,
+     "assumed": 1.0,
+     "min": null,
+     "pct": 0.0,
+     "fx_pct": 2.0,
+     "fx_label": "2% assumed - the local-currency rate includes conversion, size not published",
+     "time": "Usually minutes",
+     "source": "upwork_wallet",
+     "note": "Upwork: 'a withdrawal fee that varies by direct to wallet', amount shown on the withdrawal screen and not published in the help article. Available in Bangladesh, Indonesia, Pakistan, the Philippines and Kenya."
+    }
+   ],
+   "contradictions": [
+    "upwork-client-fee",
+    "upwork-freelancer-fee",
+    "upwork-us-bank",
+    "upwork-payoneer-amount"
+   ],
+   "notes": [
+    "The fee is locked when the contract is sent, and a new contract does not inherit the old fee. Read it on the offer.",
+    "Connects are a marketing cost, not a fee: $0.15 each, one year to expiry, no email reminder before they expire."
+   ]
+  },
+  {
+   "slug": "fiverr",
+   "name": "Fiverr",
+   "short": "20% commission, flat withdrawal fees",
+   "fee_headline": "20% commission",
+   "fee_model": "flat",
+   "default_fee": 20.0,
+   "default_route": "fiverr-payoneer-bank",
+   "sample": 25,
+   "intro": "Fiverr takes 20% of the purchase amount, including extras and tips, and you keep 80%. The commission is the simple part. The withdrawal fee is flat per payout, so it costs 0.3% of a $1,000 withdrawal and 12% of a $25 one - and Fiverr's two help pages disagree on what that flat fee is.",
+   "fee_rows": [
+    [
+     "Seller commission",
+     "20% of the purchase amount, including Gig Extras and tips",
+     "fiverr_earnings"
+    ],
+    [
+     "Clearance",
+     "14 days after order completion (standard)",
+     "fiverr_earnings"
+    ],
+    [
+     "Early Payout",
+     "Available to eligible sellers (a percentage applies)",
+     "fiverr_earnings"
+    ],
+    [
+     "Client service fee",
+     "5.5% + $3.50 under $200 (one help page) / + $3.00 under $100 (another)",
+     "fiverr_buyers"
+    ],
+    [
+     "Withdrawal maximum",
+     "$5,000 per transaction",
+     "fiverr_withdraw"
+    ]
+   ],
+   "routes": [
+    {
+     "id": "fiverr-paypal",
+     "label": "PayPal",
+     "fixed": 0.0,
+     "min": 1,
+     "pct": 0.0,
+     "fx_pct": 3.0,
+     "fx_label": "3% assumed - PayPal's conversion spread",
+     "time": "24 hours",
+     "source": "fiverr_withdraw",
+     "note": "The only published zero-fee route. PayPal's own conversion spread is where the cost moves."
+    },
+    {
+     "id": "fiverr-payoneer-bank",
+     "label": "Bank transfer via Payoneer (local currency)",
+     "fixed": 3.0,
+     "min": 20,
+     "pct": 0.0,
+     "fx_pct": 2.0,
+     "fx_label": "2% assumed - Payoneer advertises 1.2%-4%",
+     "time": "1-3 business days",
+     "source": "fiverr_payoneer",
+     "note": "$3 on the Payoneer setup page, $1 on the withdrawal page. We use $3 because that is what a local-currency withdrawal pays."
+    },
+    {
+     "id": "fiverr-payoneer-wire",
+     "label": "Bank transfer via Payoneer (USD wire)",
+     "fixed": 1.0,
+     "min": 20,
+     "pct": 0.0,
+     "fx_pct": 0.0,
+     "fx_label": "0% if your bank accepts USD",
+     "time": "5-7 business days",
+     "source": "fiverr_payoneer",
+     "note": "The cheap Payoneer route - if your bank accepts a USD wire without an incoming fee."
+    },
+    {
+     "id": "fiverr-payoneer-account",
+     "label": "Payoneer account",
+     "fixed": 3.0,
+     "min": 10,
+     "pct": 0.0,
+     "fx_pct": 2.0,
+     "fx_label": "2% assumed",
+     "time": "Up to 2 business days",
+     "source": "fiverr_withdraw",
+     "note": "Minimum $10, so it can pay out earlier than the $20 bank route - at three times the fee."
+    },
+    {
+     "id": "fiverr-revenue-card",
+     "label": "Fiverr Revenue Card",
+     "fixed": 1.5,
+     "min": 30,
+     "pct": 0.0,
+     "legacy": true,
+     "fx_pct": 2.0,
+     "fx_label": "2% assumed",
+     "time": "Up to 2 business days",
+     "source": "fiverr_withdraw",
+     "note": "Discontinued for new users in December 2022; existing cardholders only. Fee is $1-$3."
+    }
+   ],
+   "contradictions": [
+    "fiverr-small-order",
+    "fiverr-payoneer-bank"
+   ],
+   "notes": [
+    "The 20% is charged on the purchase amount, not on what the client pays including fees. A $100 order earns $80.",
+    "Every payment carries its own client-side fee, including tips and extras added later."
+   ]
+  },
+  {
+   "slug": "freelancer-com",
+   "name": "Freelancer.com",
+   "short": "10% or $5, whichever is greater",
+   "fee_headline": "10% or $5.00, whichever is greater",
+   "fee_model": "flat",
+   "fee_floor": 5.0,
+   "default_fee": 10.0,
+   "default_route": "fln-paypal",
+   "sample": 100,
+   "intro": "Freelancer.com charges 10% of a fixed-price project or $5.00, whichever is greater - which is a 50% fee on a $10 job. The bigger constraint is the $50 minimum withdrawal after fees, and the $20 balance you must hold before you can bid at all.",
+   "fee_rows": [
+    [
+     "Project fee, fixed-price",
+     "10% or $5.00, whichever is greater",
+     "fln_fees"
+    ],
+    [
+     "Project fee, hourly",
+     "10% of each payment",
+     "fln_fees"
+    ],
+    [
+     "Contest fee",
+     "10% or $5.00, whichever is greater, on the prize",
+     "fln_fees"
+    ],
+    [
+     "Preferred Freelancer, Recruiter projects",
+     "15%",
+     "fln_fees"
+    ],
+    [
+     "Client project fee",
+     "3% or $3.00, whichever is greater",
+     "fln_fees"
+    ],
+    [
+     "Minimum balance to bid",
+     "$20.00 held in the account (not a fee, but not available either)",
+     "fln_fees"
+    ],
+    [
+     "Verified badge",
+     "$99 (non-refundable, regardless of outcome)",
+     "fln_fees"
+    ],
+    [
+     "Maintenance fee",
+     "Up to $14.00/month after six months without logging in",
+     "fln_fees"
+    ],
+    [
+     "Arbitration",
+     "$5.00 or 5% of the milestone, whichever is greater",
+     "fln_fees"
+    ]
+   ],
+   "routes": [
+    {
+     "id": "fln-paypal",
+     "label": "PayPal",
+     "fixed": 1.0,
+     "min": 50,
+     "pct": 0.0,
+     "fx_pct": 3.0,
+     "fx_label": "3% assumed - PayPal's conversion spread",
+     "time": "1-3 business days",
+     "source": "fln_fees",
+     "note": "Minimum withdrawal after fees is $50 on every route."
+    },
+    {
+     "id": "fln-express",
+     "label": "Express Withdrawal",
+     "fixed": 1.0,
+     "min": 50,
+     "pct": 0.0,
+     "fx_pct": 2.0,
+     "fx_label": "2% assumed",
+     "time": "Faster than standard",
+     "source": "fln_fees",
+     "note": "$1, same floor."
+    },
+    {
+     "id": "fln-wire",
+     "label": "International Wire",
+     "fixed": 25.0,
+     "min": 50,
+     "pct": 0.0,
+     "fx_pct": 0.0,
+     "fx_label": "0% if the bank accepts USD",
+     "time": "3-7 business days",
+     "source": "fln_fees",
+     "note": "$25 is 5% of $500, so this route needs a $500 payout to pass the test."
+    }
+   ],
+   "contradictions": [
+    "freelancer-minimum",
+    "freelancer-project-fee"
+   ],
+   "notes": [
+    "Client payments by card, PayPal or Skrill carry a $0.30 + 2.3% transaction fee - paid by the client, but it explains why some clients push for a bank deposit.",
+    "The offsiting penalty is 30% of the maximum project budget. It is not a fee you can plan around."
+   ]
+  },
+  {
+   "slug": "toptal",
+   "name": "Toptal",
+   "short": "No published talent fee; undisclosed margin",
+   "fee_headline": "No published talent fee",
+   "fee_model": "struct",
+   "default_fee": 0.0,
+   "default_route": "toptal-bank",
+   "sample": 1000,
+   "intro": "Toptal says it does not take a cut from the rate you set, which is true of the rate you are shown. The cost to you is the gap between what the client is billed and what you are paid, and that gap is not published anywhere - not on the FAQ, not on the application page.",
+   "fee_rows": [
+    [
+     "Talent service fee",
+     "None published; 'Toptal does not take a cut from that'",
+     "toptal_faq"
+    ],
+    [
+     "Client subscription",
+     "$79/month, refunded if no hire is made (per Toptal's FAQ)",
+     "toptal_faq"
+    ],
+    [
+     "The gap",
+     "Not published. Only your agreement with Toptal states your rate.",
+     "toptal_faq"
+    ],
+    [
+     "Payment",
+     "USD, invoiced to the client twice a month on Net 10 terms",
+     "toptal_faq"
+    ]
+   ],
+   "routes": [
+    {
+     "id": "toptal-bank",
+     "label": "Bank transfer (paid in USD by Toptal)",
+     "fixed": null,
+     "assumed": 0.0,
+     "min": null,
+     "pct": 0.0,
+     "fx_pct": 1.0,
+     "fx_label": "1% assumed - your bank's spread is not published anywhere",
+     "time": "Provider-dependent",
+     "source": "toptal_faq",
+     "note": "No withdrawal fee is published for talent. What your bank charges to receive USD is on your statement."
+    }
+   ],
+   "contradictions": [
+    "toptal-cut"
+   ],
+   "notes": [
+    "Because the fee is inside the rate, no calculator can answer 'what does Toptal take'. The only answer is the difference between two numbers in your own contract.",
+    "Third-party estimates of the margin (25-40%, 50%) are guesses from people selling a competing service. We do not print them as data."
+   ]
+  },
+  {
+   "slug": "contra",
+   "name": "Contra",
+   "short": "0% commission, $15/$29 platform fee on the free plan",
+   "fee_headline": "0% commission; platform fee $15 or $29",
+   "fee_model": "flat",
+   "default_fee": 0.0,
+   "default_route": "contra-local",
+   "sample": 300,
+   "intro": "Contra is commission-free and not fee-free. On the free plan a payment of $499 or less carries a $15 platform fee and $500 or more carries $29, capped at $29; Pro removes it. The client pays the card processing. Payouts carry the processor's own fee, which varies by country.",
+   "fee_rows": [
+    [
+     "Commission",
+     "0%",
+     "contra_pricing"
+    ],
+    [
+     "Platform fee, free plan",
+     "$15 on payments of $1-$499; $29 on $500+ (capped at $29 per transaction)",
+     "contra_fees"
+    ],
+    [
+     "Platform fee, Pro",
+     "$0 ($29/month or $199/year)",
+     "contra_pricing"
+    ],
+    [
+     "Client card processing",
+     "2.9% + 30¢ domestic; +1.5% international; +1% conversion - paid by the client",
+     "contra_fees"
+    ],
+    [
+     "PayPal payout",
+     "2%",
+     "contra_fees"
+    ],
+    [
+     "Payoneer payout",
+     "$3 + 1-2% (up to $15 in some countries)",
+     "contra_fees"
+    ]
+   ],
+   "routes": [
+    {
+     "id": "contra-local",
+     "label": "Local bank payout",
+     "fixed": 1.25,
+     "min": null,
+     "pct": 0.0,
+     "fx_pct": 0.4,
+     "fx_label": "0.4% for INR, PHP and the other listed currencies; 1% for the rest",
+     "time": "1-3 business days",
+     "source": "contra_fees",
+     "note": "$1.25 in India and Indonesia, $1.50 in the Philippines, $2.00 in Pakistan and Sri Lanka, 1% in Egypt, $0.75 for a non-US person to a US account."
+    },
+    {
+     "id": "contra-paypal",
+     "label": "PayPal payout",
+     "fixed": 0.0,
+     "min": null,
+     "pct": 2.0,
+     "fx_pct": 3.0,
+     "fx_label": "3% assumed - PayPal's conversion spread",
+     "time": "Same day",
+     "source": "contra_fees",
+     "note": "2% of whatever you send. At $500 that is $10, more than a local bank payout."
+    },
+    {
+     "id": "contra-payoneer",
+     "label": "Payoneer payout",
+     "fixed": 3.0,
+     "min": null,
+     "pct": 1.5,
+     "fx_pct": 2.0,
+     "fx_label": "2% assumed",
+     "time": "1-2 business days",
+     "source": "contra_fees",
+     "note": "$3 plus 1-2% (our calculator uses 1.5%, the midpoint)."
+    },
+    {
+     "id": "contra-swift",
+     "label": "SWIFT",
+     "fixed": 20.0,
+     "min": null,
+     "pct": 0.0,
+     "fx_pct": 0.0,
+     "fx_label": "0%",
+     "time": "3-5 business days",
+     "source": "contra_fees",
+     "note": "Contra lists $15-$25+; we use $20."
+    }
+   ],
+   "contradictions": [
+    "contra-commission"
+   ],
+   "notes": [
+    "The $15 fee is 15% of a $100 payment and 3% of a $499 payment. It is a fixed fee wearing a percentage's clothes.",
+    "Contra's own payout table is the most country-complete source in this whole comparison - it is where several of our country rows come from."
+   ]
+  },
+  {
+   "slug": "peopleperhour",
+   "name": "PeoplePerHour",
+   "short": "20% / 7.5% / 3.5% lifetime bands",
+   "fee_headline": "20% below £250, then 7.5%, then 3.5%",
+   "fee_model": "bands",
+   "default_fee": 20.0,
+   "default_route": "pph-bank",
+   "sample": 500,
+   "intro": "PeoplePerHour's fee depends on how much a single buyer has ever paid you: 20% below £250 lifetime, 7.5% from £250 to £5,000, 3.5% above £5,000. The bands apply to slices of the invoice, the way tax bands do - that is what PPH's own worked example shows, even though the fee table does not say it.",
+   "fee_rows": [
+    [
+     "Below £250 lifetime per buyer",
+     "20% (excl. VAT)",
+     "pph_fees"
+    ],
+    [
+     "£250 - £5,000 lifetime per buyer",
+     "7.5% (excl. VAT)",
+     "pph_fees"
+    ],
+    [
+     "Over £5,000 lifetime per buyer",
+     "3.5% (excl. VAT)",
+     "pph_fees"
+    ],
+    [
+     "Minimum service fee",
+     "£1 per invoice",
+     "pph_fees"
+    ],
+    [
+     "Minimum payment (auto-pay / hourly)",
+     "£6",
+     "pph_fees"
+    ],
+    [
+     "VAT",
+     "Fees are quoted excluding VAT; UK VAT is added where it applies",
+     "pph_fees"
+    ]
+   ],
+   "routes": [
+    {
+     "id": "pph-bank",
+     "label": "Bank withdrawal",
+     "fixed": null,
+     "assumed": 0.0,
+     "min": null,
+     "pct": 0.0,
+     "fx_pct": 2.0,
+     "fx_label": "2% assumed - PPH does not publish a conversion spread",
+     "time": "1-5 business days",
+     "source": "pph_fees",
+     "note": "PPH's fee page does not publish a withdrawal fee. Check the withdrawal screen."
+    },
+    {
+     "id": "pph-paypal",
+     "label": "PayPal withdrawal",
+     "fixed": null,
+     "assumed": 0.0,
+     "min": null,
+     "pct": 0.0,
+     "fx_pct": 3.0,
+     "fx_label": "3% assumed - PayPal's conversion spread",
+     "time": "1-2 business days",
+     "source": "pph_fees",
+     "note": "Same: not published on the fee page."
+    }
+   ],
+   "contradictions": [
+    "pph-bands"
+   ],
+   "notes": [
+    "The band counter is per buyer and lifetime, so a repeat client gets cheaper for you and a new one starts again at 20%.",
+    "The help article was last edited years ago; it still uses pounds as the primary currency while the terms list $ and € equivalents."
+   ]
+  },
+  {
+   "slug": "guru",
+   "name": "Guru",
+   "short": "9% on the free plan, 5% at the top",
+   "fee_headline": "9% free plan, 5% Executive",
+   "fee_model": "membership",
+   "default_fee": 9.0,
+   "default_route": "guru-bank",
+   "sample": 500,
+   "intro": "Guru's job fee falls as your membership price rises: 9% on the free Basic plan, 7% Professional, 6% Business, 5% Executive at $49.95/month. The employer can contribute up to 5% of that fee, which is how a 9% fee becomes 4%.",
+   "fee_rows": [
+    [
+     "Basic (free)",
+     "9% job fee; 10 bids/month",
+     "guru_pricing"
+    ],
+    [
+     "Basic+ ($11.95/mo)",
+     "9% job fee; 50 bids/month",
+     "guru_pricing"
+    ],
+    [
+     "Professional ($21.95/mo)",
+     "7% job fee",
+     "guru_pricing"
+    ],
+    [
+     "Business ($33.95/mo)",
+     "6% job fee",
+     "guru_pricing"
+    ],
+    [
+     "Executive ($49.95/mo)",
+     "5% job fee",
+     "guru_pricing"
+    ],
+    [
+     "Employer contribution",
+     "Up to 5% of the job fee, by agreement",
+     "guru_jobfee"
+    ]
+   ],
+   "routes": [
+    {
+     "id": "guru-bank",
+     "label": "Bank / PayPal / Payoneer withdrawal",
+     "fixed": null,
+     "assumed": 0.0,
+     "min": null,
+     "pct": 0.0,
+     "fx_pct": 2.5,
+     "fx_label": "2.5% assumed - Guru does not publish a withdrawal fee",
+     "time": "Provider-dependent",
+     "source": "guru_pricing",
+     "note": "Not published on Guru's pricing or job-fee pages. Your withdrawal screen is the source of truth."
+    }
+   ],
+   "contradictions": [
+    "guru-employer-share"
+   ],
+   "notes": [
+    "The membership is only worth it if the percentage saved exceeds the monthly fee: at $2,000/month billed, Basic 9% costs $180 and Executive 5% costs $100 plus $49.95.",
+    "The bid allowances (10/month on Basic) are the real limit on the free plan, not the fee."
+   ]
+  },
+  {
+   "slug": "99designs",
+   "name": "99designs",
+   "short": "15% / 10% / 5% by designer level + $100 intro",
+   "fee_headline": "15% Entry, 10% Mid, 5% Top, plus a $100 introduction fee",
+   "fee_model": "flat",
+   "default_fee": 10.0,
+   "default_route": "99d-paypal",
+   "sample": 500,
+   "intro": "99designs charges designers 15% at Entry level, 10% at Mid and 5% at Top on 1-to-1 projects, while the client pays a separate 5%. A new client also carries a $100 introduction fee, spread over the first $500 of invoices.",
+   "fee_rows": [
+    [
+     "Designer platform fee, Entry",
+     "15%",
+     "99d_fee"
+    ],
+    [
+     "Designer platform fee, Mid",
+     "10%",
+     "99d_fee"
+    ],
+    [
+     "Designer platform fee, Top",
+     "5%",
+     "99d_fee"
+    ],
+    [
+     "Client platform fee (1-to-1)",
+     "5%, shown as a line item in the quote",
+     "99d_fee"
+    ],
+    [
+     "Introduction fee",
+     "USD $100 per new client, spread over the first $500 of invoices",
+     "99d_designers"
+    ],
+    [
+     "Payout timing",
+     "Three business days (faster for Top level)",
+     "99d_designers"
+    ]
+   ],
+   "routes": [
+    {
+     "id": "99d-paypal",
+     "label": "PayPal payout",
+     "fixed": null,
+     "assumed": 0.0,
+     "min": null,
+     "pct": 0.0,
+     "fx_pct": 3.0,
+     "fx_label": "3% assumed - PayPal's conversion spread",
+     "time": "1-3 business days",
+     "source": "99d_designers",
+     "note": "99designs does not publish a payout fee on its fee pages."
+    },
+    {
+     "id": "99d-bank",
+     "label": "Bank payout",
+     "fixed": null,
+     "assumed": 0.0,
+     "min": null,
+     "pct": 0.0,
+     "fx_pct": 2.0,
+     "fx_label": "2% assumed",
+     "time": "3-5 business days",
+     "source": "99d_designers",
+     "note": "Same: read it off the payout screen."
+    }
+   ],
+   "contradictions": [
+    "99designs-intro"
+   ],
+   "notes": [
+    "The introduction fee is the reason a first $200 project with a new client is not worth taking at Mid level: $20 platform + $40 of the $100 intro = 30%.",
+    "Level is not something you set; it moves with account history."
+   ]
+  },
+  {
+   "slug": "direct-clients",
+   "name": "Direct clients (Stripe, PayPal, Wise)",
+   "short": "No platform, processor fees only",
+   "fee_headline": "2.9%-5% + fixed, plus conversion",
+   "fee_model": "flat",
+   "default_fee": 0.0,
+   "default_route": "stripe-domestic",
+   "sample": 1000,
+   "intro": "Invoicing a client yourself removes the marketplace commission and replaces it with a processor fee: Stripe 2.9% + 30¢ on a domestic card, PayPal 3.49% + $0.49 on an invoice, Wise free to receive by ACH and a per-currency conversion fee. The fee you pay depends on how the client pays, not on which platform you chose.",
+   "fee_rows": [
+    [
+     "Stripe, domestic card",
+     "2.9% + 30¢",
+     "stripe_pricing"
+    ],
+    [
+     "Stripe, international card",
+     "+1.5%",
+     "stripe_pricing"
+    ],
+    [
+     "Stripe, currency conversion",
+     "+1% when Stripe converts",
+     "stripe_pricing"
+    ],
+    [
+     "Stripe, instant payout",
+     "1.5%, minimum 50¢ (standard payouts free)",
+     "stripe_pricing"
+    ],
+    [
+     "PayPal invoice, PayPal/wallet",
+     "3.49% + fixed fee ($0.49 USD)",
+     "paypal_fees"
+    ],
+    [
+     "PayPal invoice, card",
+     "2.99% + fixed fee",
+     "paypal_fees"
+    ],
+    [
+     "PayPal, buyer outside your market",
+     "+1.50%",
+     "paypal_fees"
+    ],
+    [
+     "PayPal conversion spread",
+     "3% (4% on some transactions)",
+     "paypal_fees"
+    ],
+    [
+     "Wise, receive USD by ACH",
+     "Free",
+     "wise_receive"
+    ],
+    [
+     "Wise, receive USD by SWIFT",
+     "$6.11 per payment",
+     "wise_receive"
+    ],
+    [
+     "Wise, convert to local currency",
+     "0.36%-2.32% + a small fixed fee, by currency",
+     "wise_corridors"
+    ]
+   ],
+   "routes": [
+    {
+     "id": "stripe-domestic",
+     "label": "Stripe card (domestic)",
+     "fixed": 0.3,
+     "min": null,
+     "pct": 2.9,
+     "fx_pct": 0.0,
+     "fx_label": "0% - added as +1% only if Stripe converts",
+     "time": "2 business days (standard payout)",
+     "source": "stripe_pricing",
+     "note": "The rate most people quote. An international card is 4.4% + 30¢."
+    },
+    {
+     "id": "stripe-intl",
+     "label": "Stripe card (international)",
+     "fixed": 0.3,
+     "min": null,
+     "pct": 4.4,
+     "fx_pct": 1.0,
+     "fx_label": "+1% Stripe conversion on top",
+     "time": "2 business days",
+     "source": "stripe_pricing",
+     "note": "2.9% + 1.5% international + 1% conversion = 5.4% + 30¢ before any payout."
+    },
+    {
+     "id": "paypal-invoice",
+     "label": "PayPal invoice (PayPal or wallet)",
+     "fixed": 0.49,
+     "min": null,
+     "pct": 3.49,
+     "fx_pct": 3.0,
+     "fx_label": "3% PayPal conversion spread",
+     "time": "Instant",
+     "source": "paypal_fees",
+     "note": "A foreign buyer adds 1.5%: 4.99% + $0.49."
+    },
+    {
+     "id": "paypal-card",
+     "label": "PayPal invoice (card)",
+     "fixed": 0.49,
+     "min": null,
+     "pct": 2.99,
+     "fx_pct": 3.0,
+     "fx_label": "3% PayPal conversion spread",
+     "time": "Instant",
+     "source": "paypal_fees",
+     "note": "Cheaper than the PayPal-wallet rate, which surprises people."
+    },
+    {
+     "id": "wise-usd",
+     "label": "Wise USD account (client pays by ACH)",
+     "fixed": 0.0,
+     "min": null,
+     "pct": 0.0,
+     "fx_pct": 0.0,
+     "fx_label": "0% to receive; conversion is charged separately per currency",
+     "time": "1-2 business days",
+     "source": "wise_receive",
+     "note": "The cheapest row in this table when the client can pay by ACH. A SWIFT wire costs $6.11 to receive."
+    }
+   ],
+   "contradictions": [
+    "paypal-rate",
+    "wise-markup"
+   ],
+   "notes": [
+    "The client's payment method decides the fee, so it is worth asking which one they will use before quoting a net price.",
+    "A dispute costs $15 at Stripe, twice if you counter it - more than the fee on most small invoices."
+   ]
+  }
+ ],
+ "countries": [
+  {
+   "slug": "philippines",
+   "name": "Philippines",
+   "adjective": "Filipino",
+   "currency": "PHP",
+   "symbol": "PHP ",
+   "wallets_upwork": [
+    "GCash",
+    "PayMaya",
+    "GrabPay"
+   ],
+   "wallets_fiverr": [],
+   "local_note": "Upwork's Direct to Wallet covers GCash, PayMaya and GrabPay; Direct to Local Bank is $0.99 with a $5 minimum. Fiverr has no wallet route - PayPal, or Payoneer into a local bank.",
+   "tax": "The BIR's 8% flat option on gross receipts (in lieu of graduated income tax and percentage tax) is available below the VAT threshold; VAT is 12% once registered. Freelancer.com's fee page lists 12% VAT for the Philippines.",
+   "tax_src": "fln_fees",
+   "contra": 1.5,
+   "wise_fx": 0.49
+  },
+  {
+   "slug": "india",
+   "name": "India",
+   "adjective": "Indian",
+   "currency": "INR",
+   "symbol": "INR ",
+   "wallets_upwork": [],
+   "wallets_fiverr": [],
+   "local_note": "Direct to Local Bank at $0.99 (minimum $5) is the published cheap route. Payoneer adds its own conversion, and the INR you receive depends on the rate on the day - which is why the answer to 'how much do I get' needs the date.",
+   "tax": "Platform-side deductions are the part you can see: Freelancer.com's fee page lists TDS at 1%/5% and TCS at 1% for India. GST registration depends on turnover. None of this is modelled here and none of it is advice.",
+   "tax_src": "fln_fees",
+   "contra": 1.25,
+   "wise_fx": 0.42
+  },
+  {
+   "slug": "pakistan",
+   "name": "Pakistan",
+   "adjective": "Pakistani",
+   "currency": "PKR",
+   "symbol": "PKR ",
+   "wallets_upwork": [
+    "JazzCash",
+    "Easypaisa",
+    "NayaPay",
+    "SadaPay",
+    "Finja"
+   ],
+   "wallets_fiverr": [],
+   "local_note": "Five wallets on Upwork's Direct to Wallet list - the most of any country - plus Direct to Local Bank at $0.99 with a $5 minimum. Fiverr pays out through PayPal (limited locally) or Payoneer's $1/$3 bank transfer.",
+   "tax": "Section 154A withholding applies to freelancer remittances at 0.25% or 1% depending on whether the payer is on the Active Taxpayer List. Registration with PSEB is what several local calculators are actually selling. We do not compute it.",
+   "tax_src": "fln_fees",
+   "contra": 2.0,
+   "wise_fx": 0.55
+  },
+  {
+   "slug": "nigeria",
+   "name": "Nigeria",
+   "adjective": "Nigerian",
+   "currency": "NGN",
+   "symbol": "NGN ",
+   "wallets_upwork": [],
+   "wallets_fiverr": [],
+   "local_note": "Nigeria is not on Upwork's Direct to Wallet list. The routes are Direct to Local Bank ($0.99, minimum $5, limit $20,000) or Payoneer, whose Upwork-side fee is not published. The naira you receive depends on the rate at the moment of conversion.",
+   "tax": "The 2026 Nigeria Tax Act changed the bands for individual income, and platform income treatment depends on how the platform reports it. FIRS guidance is the source; this page is not.",
+   "tax_src": "upwork_local_bank",
+   "contra": null,
+   "wise_fx": 0.51
+  },
+  {
+   "slug": "bangladesh",
+   "name": "Bangladesh",
+   "adjective": "Bangladeshi",
+   "currency": "BDT",
+   "symbol": "BDT ",
+   "wallets_upwork": [
+    "bKash",
+    "Nagad"
+   ],
+   "wallets_fiverr": [],
+   "local_note": "bKash and Nagad are on Upwork's Direct to Wallet list. Direct to Local Bank is $0.99 with a $5 minimum and a $10,000 limit. Fiverr's Payoneer route has a $20 minimum, which is the number that decides whether a small order can be paid out at all.",
+   "tax": "The ITES (IT-enabled services) exemption for freelancers has been extended to June 2027 under the current finance act, which is why local calculators show 0% on export earnings. Confirm the current circular before relying on it.",
+   "tax_src": "upwork_wallet",
+   "contra": 1.5,
+   "wise_fx": 0.68
+  },
+  {
+   "slug": "kenya",
+   "name": "Kenya",
+   "adjective": "Kenyan",
+   "currency": "KES",
+   "symbol": "KSh ",
+   "wallets_upwork": [
+    "M-Pesa"
+   ],
+   "wallets_fiverr": [],
+   "local_note": "M-Pesa is the only wallet on Upwork's Direct to Wallet list for Kenya, and Upwork does not publish the per-wallet fee. Direct to Local Bank is $0.99, minimum $5. Fiverr has no M-Pesa route; Payoneer charges $3 for a local-currency bank transfer.",
+   "tax": "Kenya's treatment of platform and freelance income changed through 2026, and whether a 5% withholding applies depends on the platform and the income type. Ask a Kenyan tax professional and read the KRA's own guidance.",
+   "tax_src": "upwork_wallet",
+   "contra": null,
+   "wise_fx": 0.93
+  },
+  {
+   "slug": "egypt",
+   "name": "Egypt",
+   "adjective": "Egyptian",
+   "currency": "EGP",
+   "symbol": "EGP ",
+   "wallets_upwork": [],
+   "wallets_fiverr": [],
+   "local_note": "Egypt is not on Upwork's Direct to Wallet list. Direct to Local Bank ($0.99) or Payoneer are the routes, and Payoneer's Upwork-side fee is unpublished. Contra quotes a 1% payout fee for EGP, the only per-country figure we found for Egypt.",
+   "tax": "Egypt's simplified tax regime for small businesses has been described at 0.4%-1.5% of turnover, with VAT at 14% above EGP 500,000. Those figures come from secondary sources - treat them as a prompt to check the ETA, not as a rate.",
+   "tax_src": "contra_fees",
+   "contra": 1.0,
+   "wise_fx": 0.81
+  },
+  {
+   "slug": "indonesia",
+   "name": "Indonesia",
+   "adjective": "Indonesian",
+   "currency": "IDR",
+   "symbol": "IDR ",
+   "wallets_upwork": [
+    "GoPay",
+    "OVO",
+    "Dana",
+    "ShopeePay",
+    "LinkAja",
+    "AstraPay",
+    "IMKas"
+   ],
+   "wallets_fiverr": [],
+   "local_note": "Seven wallets on Upwork's Direct to Wallet list, the longest list on the platform. Direct to Local Bank is $0.99. Per-wallet fees are not published, so the wallet screen is the only place to read them.",
+   "tax": "Freelance income is taxed under PPh 21 or 23 depending on your status and whether the payer is an Indonesian entity. The Directorate General of Taxes (DJP) publishes the current treatment; we do not calculate it.",
+   "tax_src": "upwork_wallet",
+   "contra": 1.25,
+   "wise_fx": 0.36
+  },
+  {
+   "slug": "vietnam",
+   "name": "Vietnam",
+   "adjective": "Vietnamese",
+   "currency": "VND",
+   "symbol": "VND ",
+   "wallets_upwork": [],
+   "wallets_fiverr": [],
+   "local_note": "Vietnam is not on Upwork's Direct to Wallet list. Fiverr sellers use PayPal or Payoneer's $1/$3 bank transfer, and Contra quotes $2.00 for a VND payout to a local bank.",
+   "tax": "Vietnam taxes individual business income at a deemed rate on revenue (the rates differ by activity) and applies VAT by the same deemed method. The General Department of Taxation publishes the current rates; this page does not compute them.",
+   "tax_src": "contra_fees",
+   "contra": 2.0,
+   "wise_fx": 0.54
+  }
+ ],
+ "occupations": [
+  {
+   "slug": "video-editor",
+   "name": "video editor",
+   "unit": "hour",
+   "floor": 25,
+   "hours": 20,
+   "floor_is": "placeholder, not a market rate"
+  },
+  {
+   "slug": "virtual-assistant",
+   "name": "virtual assistant",
+   "unit": "hour",
+   "floor": 8,
+   "hours": 20,
+   "floor_is": "placeholder, not a market rate"
+  },
+  {
+   "slug": "web-developer",
+   "name": "web developer",
+   "unit": "hour",
+   "floor": 25,
+   "hours": 20,
+   "floor_is": "placeholder, not a market rate"
+  },
+  {
+   "slug": "copywriter",
+   "name": "copywriter",
+   "unit": "hour",
+   "floor": 20,
+   "hours": 20,
+   "floor_is": "placeholder, not a market rate"
+  },
+  {
+   "slug": "logo-designer",
+   "name": "logo designer",
+   "unit": "project",
+   "floor": 50,
+   "hours": 1,
+   "floor_is": "placeholder, not a market rate"
+  },
+  {
+   "slug": "voice-over",
+   "name": "voice-over artist",
+   "unit": "project",
+   "floor": 30,
+   "hours": 1,
+   "floor_is": "placeholder, not a market rate"
+  }
+ ],
+ "license": "Free to use with attribution and the checked date."
+}

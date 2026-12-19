@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://payoutmath.netlify.app/sitemap.xml
