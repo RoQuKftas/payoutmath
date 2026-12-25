@@ -159,6 +159,18 @@
       var withdrawFee = num(wdInput.value, 0);
       var withdrawPct = wdPctInput ? num(wdPctInput.value, 0) : num(route.pct, 0);
       var fxPct = num(fxInput.value, 0);
+      /* A negative or over-100% fee is not a real fee: say what to type
+         instead of printing a negative payout or "platform takes -$100". */
+      var badInput = null;
+      if (feePct < 0 || feePct > 100) {
+        badInput = "The platform fee has to be between 0% and 100%.";
+      } else if (withdrawFee < 0) {
+        badInput = "The withdrawal fee cannot be negative - enter 0 or more.";
+      } else if (withdrawPct < 0 || withdrawPct > 100) {
+        badInput = "The withdrawal percentage has to be between 0% and 100%.";
+      } else if (fxPct < 0 || fxPct >= 100) {
+        badInput = "The conversion rate has to be between 0% and 100% (less than 100%).";
+      }
       var res = compute(amount, feePct, route, withdrawFee, fxPct, platform.fee_floor, withdrawPct);
 
       if (!isFinite(amount) || amount <= 0) {
@@ -172,6 +184,22 @@
         var emptyTable = document.getElementById("calc-table");
         if (emptyTable && emptyTable.tBodies.length) {
           emptyTable.tBodies[0].innerHTML = '<tr><td colspan="6" class="muted">Enter an amount above $0 to compare every fee rate side by side.</td></tr>';
+        }
+        track("calc_run");
+        return;
+      }
+
+      if (badInput) {
+        var badBlanks = ["out-net", "out-rate", "out-platform", "out-payout", "out-conv"];
+        for (var bk = 0; bk < badBlanks.length; bk++) { document.getElementById(badBlanks[bk]).textContent = "—"; }
+        document.getElementById("out-local").textContent = "";
+        var badVerdict = document.getElementById("verdict");
+        badVerdict.className = "verdict info";
+        badVerdict.textContent = badInput;
+        document.getElementById("out-detail").textContent = "The fee fields take numbers within their stated range (0% to 100%, withdrawal fee 0 or more). Fix the field above to see what lands in your bank.";
+        var badTable = document.getElementById("calc-table");
+        if (badTable && badTable.tBodies.length) {
+          badTable.tBodies[0].innerHTML = '<tr><td colspan="6" class="muted">Fix the fee above to compare every fee rate side by side.</td></tr>';
         }
         track("calc_run");
         return;
