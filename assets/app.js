@@ -338,8 +338,8 @@
 
     function apply() {
       var rate = num(input.value, 0);
-      if (rate <= 0) { return; }
       for (var i = 0; i < nodes.length; i++) {
+        if (!(rate > 0)) { nodes[i].textContent = "—"; continue; }
         var n = nodes[i];
         var usd = num(n.getAttribute("data-usd"), 0);
         var cur = n.getAttribute("data-cur") || "";
@@ -367,11 +367,14 @@
     var rate = num(table.getAttribute("data-rate"), 0);
 
     function apply() {
-      var target = num(floor.value, 0) * num(hours.value, 0);
+      var floorValue = num(floor.value, 0);
+      var hoursValue = num(hours.value, 0);
+      var target = floorValue * hoursValue;
+      var targetOk = floorValue > 0 && hoursValue > 0 && isFinite(target) && target > 0;
       var rows = table.tBodies[0].rows;
       for (var i = 0; i < rows.length; i++) {
         var row = rows[i];
-        if (!isFinite(target) || target <= 0) {
+        if (!targetOk) {
           setCell(row, "after", "—"); setCell(row, "net", "—"); setCell(row, "rate", "—");
           setCell(row, "quote", "—"); setCell(row, "quotelocal", "—");
           continue;
