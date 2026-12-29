@@ -58,17 +58,23 @@
     };
   }
 
-  /* The invoice that leaves target in the bank through this route. */
-  function quoteForNet(target, feePct, route, withdrawFee, fxPct, feeFloor) {
+  /* The invoice that leaves target in the bank through this route.
+     withdrawPct mirrors the editable "Withdrawal fee (%)" field: when it is given it
+     replaces the route's own percentage, exactly as compute() does for the net column. */
+  function quoteForNet(target, feePct, route, withdrawFee, fxPct, feeFloor, withdrawPct) {
     var fee = feePct / 100;
-    var routePct = num(route && route.pct, 0) / 100;
+    var ratePct = (withdrawPct === undefined || withdrawPct === null)
+      ? num(route && route.pct, 0)
+      : withdrawPct;
+    var routePct = ratePct / 100;
     var needAfterFx = target / (1 - fxPct / 100);
     var needAfterPayout = needAfterFx + withdrawFee;
     var denominator = (1 - fee) * (1 - routePct);
     if (denominator <= 0) { return 0; }
     var quote = needAfterPayout / denominator;
     if (feeFloor) {
-      quote = Math.max(quote, (needAfterPayout + feeFloor) / (1 - routePct));
+      /* When the minimum fee dominates: invoice = floor + what the payout must still clear. */
+      quote = Math.max(quote, feeFloor + needAfterPayout / (1 - routePct));
     }
     return quote;
   }
@@ -267,7 +273,7 @@
       for (var i = 0; i < fees.length; i++) {
         var f = fees[i];
         var res = compute(amount, f, r, withdrawFee, fxPct, platform.fee_floor, withdrawPct);
-        var quote = quoteForNet(amount, f, r, withdrawFee, fxPct, platform.fee_floor);
+        var quote = quoteForNet(amount, f, r, withdrawFee, fxPct, platform.fee_floor, withdrawPct);
         html += "<tr" + (f === feePct ? ' class="is-current"' : "") + ">" +
           "<td>" + f + "%</td>" +
           '<td class="num">' + money(res.platformFee) + "</td>" +
