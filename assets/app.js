@@ -165,15 +165,16 @@
       var withdrawFee = num(wdInput.value, 0);
       var withdrawPct = wdPctInput ? num(wdPctInput.value, 0) : num(route.pct, 0);
       var fxPct = num(fxInput.value, 0);
-      /* A negative or over-100% fee is not a real fee: say what to type
-         instead of printing a negative payout or "platform takes -$100". */
+      /* A negative fee, or a 100% cut that leaves nothing to pay out, is not a real
+         fee: say what to type instead of printing a negative payout or
+         "platform takes -$100". */
       var badInput = null;
-      if (feePct < 0 || feePct > 100) {
-        badInput = "The platform fee has to be between 0% and 100%.";
+      if (feePct < 0 || feePct >= 100) {
+        badInput = "The platform fee has to be between 0% and 100% (less than 100%).";
       } else if (withdrawFee < 0) {
         badInput = "The withdrawal fee cannot be negative - enter 0 or more.";
-      } else if (withdrawPct < 0 || withdrawPct > 100) {
-        badInput = "The withdrawal percentage has to be between 0% and 100%.";
+      } else if (withdrawPct < 0 || withdrawPct >= 100) {
+        badInput = "The withdrawal percentage has to be between 0% and 100% (less than 100%).";
       } else if (fxPct < 0 || fxPct >= 100) {
         badInput = "The conversion rate has to be between 0% and 100% (less than 100%).";
       }
@@ -202,7 +203,7 @@
         var badVerdict = document.getElementById("verdict");
         badVerdict.className = "verdict info";
         badVerdict.textContent = badInput;
-        document.getElementById("out-detail").textContent = "The fee fields take numbers within their stated range (0% to 100%, withdrawal fee 0 or more). Fix the field above to see what lands in your bank.";
+        document.getElementById("out-detail").textContent = "The fee fields take numbers within their stated range (percentages 0% to under 100%, withdrawal fee 0 or more). Fix the field above to see what lands in your bank.";
         var badTable = document.getElementById("calc-table");
         if (badTable && badTable.tBodies.length) {
           badTable.tBodies[0].innerHTML = '<tr><td colspan="6" class="muted">Fix the fee above to compare every fee rate side by side.</td></tr>';
@@ -230,10 +231,24 @@
         localEl.textContent = "";
       }
 
-      var threshold = flatFee(route) > 0 ? flatFee(route) / 0.05 : 0;
+      /* Payout size at which the whole withdrawal cost (the flat fee plus the
+         percentage, using the fields as edited) is 5% of the payout - the same
+         rule as threshold_payout() in build.py. null: the percentage alone is
+         already at or over 5%, so no payout size passes; 0: no flat fee at all. */
+      var withdrawShare = withdrawPct / 100;
+      var threshold = withdrawShare >= 0.05
+        ? null
+        : (withdrawFee > 0 ? withdrawFee / (0.05 - withdrawShare) : 0);
       var verdict = document.getElementById("verdict");
       var share = res.payoutShare;
       var cls = share <= 5 ? "pass" : (share <= 10 ? "warn" : "fail");
+      var underLimit = threshold === null
+        ? (share <= 5
+          ? "The " + pct(withdrawPct) + " percentage fee sits exactly at the 5% limit - only a cheaper route gets further under it."
+          : "The " + pct(withdrawPct) + " percentage fee alone is over 5%, so batching cannot get this route under 5%.")
+        : (threshold > 0
+          ? "Any payout above " + money(threshold) + " keeps it under 5%."
+          : "There is no flat withdrawal fee, so every payout stays under 5%.");
       var text = "";
 
       if (route.min && res.afterPlatform < route.min) {
@@ -242,13 +257,13 @@
           "batch until the payout reaches " + money(route.min) + ", which also improves the fee ratio.";
       } else if (share <= 5) {
         text = "Passes the $20 test: the withdrawal fee is " + pct(share) + " of the " + money(res.afterPlatform) +
-          " you are withdrawing. Any payout above " + money(threshold) + " keeps it under 5%.";
+          " you are withdrawing. " + underLimit;
       } else if (share <= 10) {
         text = "Borderline: the withdrawal fee is " + pct(share) + " of the " + money(res.afterPlatform) +
-          " you are withdrawing. The threshold on this route is " + money(threshold) + " - batching gets you there.";
+          " you are withdrawing. " + (threshold === null ? underLimit : "The threshold on this route is " + money(threshold) + " - batching gets you there.");
       } else {
         text = "Fails the $20 test: the withdrawal fee is " + pct(share) + " of the " + money(res.afterPlatform) +
-          " you are withdrawing. Batch to " + money(threshold) + " or switch route before you accept more work at this size.";
+          " you are withdrawing. " + (threshold === null ? underLimit + " Switch route before you accept more work at this size." : "Batch to " + money(threshold) + " or switch route before you accept more work at this size.");
       }
       verdict.className = "verdict " + cls;
       verdict.textContent = text;
