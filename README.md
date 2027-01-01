@@ -1,5 +1,7 @@
 # PayoutMath — GitHub Pages mirror
 
+[![Verified Debut on Cheotseon](https://cheotseon.com/expo/verified/entry-mxqqh3qs-thed5.svg)](https://cheotseon.com/expo/cert/CS-R1-E0260)
+
 Serves the current PayoutMath build at **https://roqukftas.github.io/payoutmath/** as a mirror of
 **https://payoutmath.netlify.app/** while Netlify production deploys for the team are paused.
 
